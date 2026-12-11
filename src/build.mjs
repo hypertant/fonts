@@ -45,14 +45,10 @@ const regular = fonts[0];
 const bold = fonts[1];
 const numbers = fonts[2];
 
-const wghtCss = [fontFace(regular), fontFace(bold)].join("\n");
+const indexCss = [fontFace(regular), fontFace(bold)].join("\n");
 
 const stylesheets = {
-  "index.css": wghtCss,
-  "wght.css": wghtCss,
-  // Pyidaungsu has no true italic cut. Keep the roman faces so browsers can
-  // synthesise an oblique when italic text is requested.
-  "wght-italic.css": `/* Pyidaungsu has no italic cut; italic text is synthesised by the browser. */\n\n${wghtCss}`,
+  "index.css": indexCss,
   "400.css": fontFace(regular),
   "700.css": fontFace(bold),
   "numbers.css": fontFace(numbers)

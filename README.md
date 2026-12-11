@@ -14,8 +14,6 @@ Import the CSS once in your app entry point, then use the `Pyidaungsu` font fami
 
 ```js
 import "pyidaungsu"; // 400 and 700
-import "pyidaungsu/wght.css"; // Specify the weight axis
-import "pyidaungsu/wght-italic.css"; // Specify the weight axis and style
 ```
 
 ```css
@@ -34,28 +32,22 @@ import "pyidaungsu/700.css";
 Or use CSS directly:
 
 ```css
-@import "pyidaungsu/wght.css";
+@import "pyidaungsu";
 ```
 
 ## Available imports
 
-| Import                       | Family               | Weights  |
-| ---------------------------- | -------------------- | -------- |
-| `pyidaungsu`                 | `Pyidaungsu`         | 400, 700 |
-| `pyidaungsu/index.css`       | `Pyidaungsu`         | 400, 700 |
-| `pyidaungsu/wght.css`        | `Pyidaungsu`         | 400, 700 |
-| `pyidaungsu/wght-italic.css` | `Pyidaungsu`         | 400, 700 |
-| `pyidaungsu/400.css`         | `Pyidaungsu`         | 400      |
-| `pyidaungsu/700.css`         | `Pyidaungsu`         | 700      |
-| `pyidaungsu/numbers.css`     | `Pyidaungsu Numbers` | 400      |
+| Import                   | Family               | Weights  |
+| ------------------------ | -------------------- | -------- |
+| `pyidaungsu`             | `Pyidaungsu`         | 400, 700 |
+| `pyidaungsu/index.css`   | `Pyidaungsu`         | 400, 700 |
+| `pyidaungsu/400.css`     | `Pyidaungsu`         | 400      |
+| `pyidaungsu/700.css`     | `Pyidaungsu`         | 700      |
+| `pyidaungsu/numbers.css` | `Pyidaungsu Numbers` | 400      |
 
-### About the `wght` files
+### Weights and styles
 
-Pyidaungsu is not a variable font. The `wght.css` file is named for compatibility with packages such as `@fontsource-variable/inter`, but it loads the two available static cuts (regular 400 and bold 700). Browsers may synthesise intermediate weights and italics when needed.
-
-### Italic
-
-Pyidaungsu has no true italic cut. `wght-italic.css` loads the roman faces, so browsers synthesise an oblique for italic text. Import either `wght.css` or `wght-italic.css`, not both.
+Pyidaungsu has regular (400) and bold (700) cuts only. It is not a variable font, so there is no `wght` axis to import. There is also no italic cut; browsers synthesise intermediate weights and italics when needed.
 
 ### Numbers variant
 

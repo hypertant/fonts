@@ -12,8 +12,13 @@
       "!node_modules",
       "!pnpm-lock.yaml",
       "!.agents",
+      "!.cloudflare",
+      "!.turbo",
       "!dist",
-      "!build"
+      "!build",
+      "!.output",
+      "!.wrangler",
+      "!**/routeTree.gen.ts"
     ]
   },
   "formatter": {

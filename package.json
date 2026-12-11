@@ -1,75 +1,20 @@
 {
-  "name": "pyidaungsu",
-  "version": "0.1.1",
-  "description": "Self-host the Pyidaungsu Myanmar font with simple CSS imports.",
+  "name": "@hypertant/fonts",
+  "private": true,
   "type": "module",
-  "main": "src/index.css",
-  "style": "src/index.css",
-  "types": "src/index.d.css.ts",
-  "sideEffects": [
-    "**/*.css"
-  ],
-  "exports": {
-    ".": {
-      "types": "./src/index.d.css.ts",
-      "sass": "./src/index.css",
-      "default": "./src/index.css"
-    },
-    "./*.css": {
-      "types": "./src/index.d.css.ts",
-      "sass": "./src/*.css",
-      "default": "./src/*.css"
-    },
-    "./*": {
-      "sass": "./src/*.css",
-      "default": "./src/*.css"
-    },
-    "./files/*": {
-      "sass": "./src/files/*",
-      "default": "./src/files/*"
-    },
-    "./metadata.json": "./metadata.json",
-    "./package.json": "./package.json",
-    "./LICENSE": "./LICENSE",
-    "./OFL.txt": "./OFL.txt"
-  },
-  "files": [
-    "src/*.css",
-    "src/*.d.css.ts",
-    "src/files",
-    "metadata.json",
-    "LICENSE",
-    "OFL.txt",
-    "README.md"
-  ],
   "scripts": {
-    "build": "node src/build.mjs",
-    "prepublishOnly": "pnpm build",
-    "check": "pnpm build && tsc --noEmit",
-    "lint": "biome check",
-    "lint:fix": "biome check --write",
-    "format": "biome format --write"
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "check": "turbo run check",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "deploy": "turbo run deploy"
   },
-  "keywords": [
-    "pyidaungsu",
-    "font",
-    "css",
-    "webfont",
-    "self-hosted",
-    "burmese font",
-    "myanmar font",
-    "burmese",
-    "myanmar"
-  ],
-  "author": "Hypertant",
-  "license": "(MIT AND OFL-1.1)",
-  "homepage": "https://github.com/hypertant/pyidaungsu",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/hypertant/pyidaungsu.git"
-  },
-  "publishConfig": {
-    "access": "public"
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
   },
   "devEngines": {
     "packageManager": {
@@ -78,10 +23,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.29.0",
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "typescript": "^7.0.2",
-    "wawoff2": "^2.0.1"
-  }
+  "packageManager": "pnpm@12.29.0"
 }

@@ -1,66 +1,48 @@
-# Pyidaungsu
+# Hypertant Fonts
 
-Use the Pyidaungsu Myanmar font with simple CSS imports. No Google Fonts or CDN.
+A monorepo of self-hostable Myanmar fonts and the website that showcases them.
 
-## Install
+## Packages
+
+| Path              | Package                 | Description                                                  |
+| ----------------- | ----------------------- | ------------------------------------------------------------ |
+| `apps/pyidaungsu` | `@hypertant/pyidaungsu` | Pyidaungsu Myanmar font with simple CSS imports              |
+| `apps/web`        | `@hypertant/web`        | TanStack Start site deployed to Cloudflare Workers with `cf` |
+
+## Development
+
+Install dependencies once from the repo root:
 
 ```sh
-npm install pyidaungsu
+pnpm install
 ```
 
-## Use
+Common commands run through Turborepo:
 
-Import the CSS in your app entry file:
-
-```ts
-// src/main.ts
-import "pyidaungsu";
-import "./style.css";
+```sh
+pnpm dev       # start the web app
+pnpm build     # build every package
+pnpm check     # build and type-check
+pnpm lint      # lint every package
+pnpm format    # format the repo with Biome
 ```
 
-Then use the font:
+Run a command for one package with a filter:
 
-```css
-body {
-  font-family: "Pyidaungsu", "Myanmar Text", sans-serif;
-}
+```sh
+pnpm --filter @hypertant/pyidaungsu build
+pnpm --filter @hypertant/web dev
 ```
 
-Or import it directly in CSS:
+## Publishing a font
 
-```css
-@import "pyidaungsu";
+Font packages are published independently:
+
+```sh
+pnpm --filter @hypertant/pyidaungsu publish
 ```
-
-Use one method, not both.
-
-## Imports
-
-| Import                   | Family               | Weights  |
-| ------------------------ | -------------------- | -------- |
-| `pyidaungsu`             | `Pyidaungsu`         | 400, 700 |
-| `pyidaungsu/400.css`     | `Pyidaungsu`         | 400      |
-| `pyidaungsu/700.css`     | `Pyidaungsu`         | 700      |
-| `pyidaungsu/numbers.css` | `Pyidaungsu Numbers` | 400      |
-
-`pyidaungsu` loads regular (400) and bold (700). There is no variable or italic font. The browser will fake other weights and italics.
-
-## Numbers
-
-`pyidaungsu` already supports normal numbers. `numbers.css` is a separate family that turns ASCII digits (`123`) into Myanmar numerals (`၁၂၃`):
-
-```css
-.burmese-numbers {
-  font-family: "Pyidaungsu Numbers", "Pyidaungsu", sans-serif;
-}
-```
-
-The numbers family must come first in the font stack. It has only a 400 weight, so bold text will be faked.
 
 ## License
 
-Code and CSS: MIT. Font files: SIL Open Font License 1.1. See [`OFL.txt`](./OFL.txt).
-
-Pyidaungsu is copyright (c) 2014 and 2016 by MCF (Myanmar Computer Federation).
-
-Built by [Sithu Khant](https://github.com/sithu-khant) at [Hypertant](https://hypertant.com).
+Repository code and CSS: MIT. Font files: SIL Open Font License 1.1. Each font
+package ships its own `LICENSE` and `OFL.txt`.

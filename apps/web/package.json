@@ -1,0 +1,36 @@
+{
+  "name": "@hypertant/web",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "preview": "vite preview",
+    "deploy": "cf deploy",
+    "check": "cf workers types && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "cf workers types",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@hypertant/pyidaungsu": "workspace:*",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "cf": "^1.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0"
+  }
+}

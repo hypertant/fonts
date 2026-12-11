@@ -1,6 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
-import "@hypertant/pyidaungsu";
+import { seo } from "#/lib/seo";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -13,19 +13,17 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1"
       },
-      {
-        title: "Hypertant Fonts"
-      },
-      {
-        name: "description",
-        content: "Self-hostable Myanmar fonts for the web."
-      }
+      ...seo({
+        title: "Burmese Fonts",
+        description: ""
+      })
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss
-      }
+      },
+      { rel: "icon", href: "/favicon.ico" }
     ]
   }),
   shellComponent: RootDocument

@@ -13,12 +13,17 @@
   "keywords": [
     "pyidaungsu",
     "font",
-    "fontface",
-    "burmese-font",
-    "myanmar-font"
+    "css",
+    "burmese font",
+    "myanmar font"
   ],
   "author": "hypertant",
   "license": "MIT",
+  "homepage": "https://github.com/hypertant/pyidaungsu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hypertant/pyidaungsu.git"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",

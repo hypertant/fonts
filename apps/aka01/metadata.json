@@ -12,5 +12,11 @@
     "url": "https://openfontlicense.org",
     "attribution": "Copyright (c) 2022-2025 by Moezed. All rights reserved."
   },
-  "source": "Moezed (A Ka)"
+  "source": "Moezed (A Ka)",
+  "keywords": ["aka"],
+  "fonts": [
+    { "source": "Aka01-Regular.ttf", "weight": 400 },
+    { "source": "Aka01-Medium.ttf", "weight": 500 },
+    { "source": "Aka01-Bold.ttf", "weight": 700 }
+  ]
 }

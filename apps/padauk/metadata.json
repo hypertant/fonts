@@ -12,5 +12,13 @@
     "url": "https://openfontlicense.org",
     "attribution": "Copyright (c) 2001-2025 SIL Global (https://www.sil.org/) with Reserved Font Names \"Padauk\", \"Namkio\", \"Deemawso\", and \"SIL\"."
   },
-  "source": "SIL Global"
+  "source": "SIL Global",
+  "keywords": ["sil"],
+  "fonts": [
+    { "source": "Padauk-Regular.ttf", "weight": 400 },
+    { "source": "Padauk-Medium.ttf", "weight": 500 },
+    { "source": "Padauk-SemiBold.ttf", "weight": 600 },
+    { "source": "Padauk-Bold.ttf", "weight": 700 },
+    { "source": "Padauk-ExtraBold.ttf", "weight": 800 }
+  ]
 }

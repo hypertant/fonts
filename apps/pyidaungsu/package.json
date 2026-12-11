@@ -3,30 +3,27 @@
   "version": "0.1.0",
   "description": "Pyidaungsu Myanmar font with simple CSS imports.",
   "type": "module",
-  "main": "src/index.css",
-  "style": "src/index.css",
-  "types": "src/index.d.css.ts",
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "main": "dist/src/index.css",
+  "style": "dist/src/index.css",
+  "types": "dist/src/index.d.css.ts",
   "exports": {
     ".": {
-      "types": "./src/index.d.css.ts",
-      "sass": "./src/index.css",
-      "default": "./src/index.css"
+      "types": "./dist/src/index.d.css.ts",
+      "sass": "./dist/src/index.css",
+      "default": "./dist/src/index.css"
     },
     "./*.css": {
-      "types": "./src/index.d.css.ts",
-      "sass": "./src/*.css",
-      "default": "./src/*.css"
+      "types": "./dist/src/index.d.css.ts",
+      "sass": "./dist/src/*.css",
+      "default": "./dist/src/*.css"
     },
     "./*": {
-      "sass": "./src/*.css",
-      "default": "./src/*.css"
+      "sass": "./dist/src/*.css",
+      "default": "./dist/src/*.css"
     },
     "./files/*": {
-      "sass": "./src/files/*",
-      "default": "./src/files/*"
+      "sass": "./dist/src/files/*",
+      "default": "./dist/src/files/*"
     },
     "./metadata.json": "./metadata.json",
     "./package.json": "./package.json",
@@ -34,43 +31,27 @@
     "./OFL.txt": "./OFL.txt"
   },
   "files": [
-    "src/*.css",
-    "src/*.d.css.ts",
-    "src/files",
+    "dist",
     "metadata.json",
     "LICENSE",
     "OFL.txt",
     "README.md"
   ],
   "scripts": {
-    "build": "node src/build.mjs",
+    "build": "fonts build .",
     "prepublishOnly": "pnpm build",
-    "check": "tsc --noEmit",
+    "check": "fonts check .",
     "lint": "biome check .",
     "lint:fix": "biome check --write ."
   },
-  "keywords": [
-    "pyidaungsu",
-    "font",
-    "css",
-    "webfont",
-    "burmese font",
-    "myanmar font",
-    "burmese",
-    "myanmar"
-  ],
   "author": "Hypertant",
   "license": "(MIT AND OFL-1.1)",
-  "homepage": "https://github.com/hypertant/fonts/tree/main/apps/pyidaungsu",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/hypertant/fonts.git",
-    "directory": "apps/pyidaungsu"
+  "devDependencies": {
+    "@hypertant/font-tools": "workspace:*"
   },
   "publishConfig": {
-    "access": "public"
-  },
-  "devDependencies": {
-    "wawoff2": "^2.0.1"
+    "access": "public",
+    "directory": "dist",
+    "linkDirectory": false
   }
 }

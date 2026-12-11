@@ -12,5 +12,8 @@
     "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
     "attribution": "Copyright (c) Myanmar NLP, 2005."
   },
-  "source": "Myanmar NLP"
+  "source": "Myanmar NLP",
+  "keywords": ["myanmar nlp"],
+  "publishSourceFonts": true,
+  "fonts": [{ "source": "Myanmar3.ttf", "weight": 400 }]
 }

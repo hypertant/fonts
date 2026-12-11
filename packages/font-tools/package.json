@@ -1,0 +1,15 @@
+{
+  "name": "@hypertant/font-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "fonts": "./bin/fonts.mjs"
+  },
+  "scripts": {
+    "check": "node --check bin/fonts.mjs && node --check src/cli.mjs && node --check src/build.mjs"
+  },
+  "dependencies": {
+    "wawoff2": "^2.0.1"
+  }
+}

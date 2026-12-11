@@ -6,15 +6,15 @@
       "dependsOn": ["^build"],
       "outputs": [
         "dist/**",
+        "woff2/**",
         ".output/**",
         ".cloudflare/**",
         ".wrangler/**",
-        ".tanstack/**",
-        "src/*.css",
-        "src/files/**"
+        ".tanstack/**"
       ]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },

@@ -22,18 +22,14 @@ function Home() {
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Preview every font
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Preview
           </h1>
-          <p className="max-w-2xl text-muted">
-            Type below to preview the text in every available Myanmar font. Each
-            family ships as a small npm package with simple CSS imports.
-          </p>
         </div>
 
         <TextArea
           aria-label="Font preview text"
-          className="min-h-32"
+          className="min-h-28"
           fullWidth
           rows={4}
           value={preview}
@@ -47,7 +43,7 @@ function Home() {
         ))}
       </section>
 
-      <footer className="border-t border-border/70 pt-6 text-sm text-muted">
+      <footer className="border-t border-border/70 pt-6 text-xs text-muted">
         <p>
           Repository code uses the MIT license. Font files use the SIL Open Font
           License 1.1.

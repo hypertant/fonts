@@ -21,7 +21,7 @@ export function FontCard({ font, preview }: FontCardProps) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
             <h2
-              className="text-2xl font-semibold"
+              className="font-medium"
               style={{ fontFamily: fontStack(font.name) }}
             >
               {font.name}
@@ -39,7 +39,7 @@ export function FontCard({ font, preview }: FontCardProps) {
         </div>
 
         <p
-          className="min-h-24 whitespace-pre-wrap text-2xl leading-loose sm:text-3xl"
+          className="min-h-24 whitespace-pre-wrap text-lg leading-loose sm:text-xl"
           style={{ fontFamily: fontStack(font.name) }}
         >
           {preview}

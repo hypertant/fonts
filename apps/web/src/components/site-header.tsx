@@ -7,9 +7,9 @@ export function SiteHeader() {
   return (
     <header className="flex items-center justify-between gap-4">
       <a className="flex items-center gap-3" href="/">
-        <img alt={COMPANY.name} className="h-10 w-auto" src="/logo.svg" />
+        <img alt={COMPANY.name} className="h-8 w-auto" src="/logo.svg" />
         <span className="text-lg font-semibold tracking-tight">
-          {COMPANY.name} Fonts
+          Myanmar Fonts
         </span>
       </a>
 

@@ -37,7 +37,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body
-        className="min-h-screen bg-background font-sans text-foreground antialiased"
+        className="min-h-screen font-sans text-foreground antialiased"
         suppressHydrationWarning
       >
         {children}

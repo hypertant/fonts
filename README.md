@@ -7,6 +7,7 @@ A monorepo of self-hostable Myanmar fonts and the website that showcases them.
 | Path              | Package                 | Description                                                  |
 | ----------------- | ----------------------- | ------------------------------------------------------------ |
 | `apps/pyidaungsu` | `@hypertant/pyidaungsu` | Pyidaungsu Myanmar font with simple CSS imports              |
+| `apps/aka01`      | `@hypertant/aka01`      | Aka01 Myanmar font with simple CSS imports                   |
 | `apps/web`        | `@hypertant/web`        | TanStack Start site deployed to Cloudflare Workers with `cf` |
 
 ## Development

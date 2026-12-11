@@ -195,6 +195,12 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  apps/aka01:
+    devDependencies:
+      wawoff2:
+        specifier: ^2.0.1
+        version: 2.0.1
+
   apps/pyidaungsu:
     devDependencies:
       wawoff2:

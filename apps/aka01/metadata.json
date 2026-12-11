@@ -1,0 +1,16 @@
+{
+  "id": "aka01",
+  "family": "Aka01",
+  "weights": [400, 500, 700],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.000",
+  "lastModified": "2026-12-11",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2022-2025 by Moezed. All rights reserved."
+  },
+  "source": "Moezed (A Ka)"
+}

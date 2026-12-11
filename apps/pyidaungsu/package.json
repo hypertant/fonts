@@ -1,7 +1,7 @@
 {
   "name": "@hypertant/pyidaungsu",
   "version": "0.1.0",
-  "description": "Self-host the Pyidaungsu Myanmar font with simple CSS imports.",
+  "description": "Pyidaungsu Myanmar font with simple CSS imports.",
   "type": "module",
   "main": "src/index.css",
   "style": "src/index.css",
@@ -54,7 +54,6 @@
     "font",
     "css",
     "webfont",
-    "self-hosted",
     "burmese font",
     "myanmar font",
     "burmese",

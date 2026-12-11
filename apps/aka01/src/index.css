@@ -1,0 +1,26 @@
+/* aka01-400-normal */
+@font-face {
+  font-family: "Aka01";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./files/aka01-400-normal.woff2") format("woff2");
+}
+
+/* aka01-500-normal */
+@font-face {
+  font-family: "Aka01";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./files/aka01-500-normal.woff2") format("woff2");
+}
+
+/* aka01-700-normal */
+@font-face {
+  font-family: "Aka01";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./files/aka01-700-normal.woff2") format("woff2");
+}

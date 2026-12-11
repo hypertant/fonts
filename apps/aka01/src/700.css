@@ -1,0 +1,8 @@
+/* aka01-700-normal */
+@font-face {
+  font-family: "Aka01";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./files/aka01-700-normal.woff2") format("woff2");
+}

@@ -1,11 +1,51 @@
 {
   "name": "pyidaungsu",
-  "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.ts",
+  "description": "Self-host the Pyidaungsu Myanmar font with simple CSS imports.",
+  "type": "module",
+  "main": "index.css",
+  "style": "index.css",
+  "types": "index.d.css.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.css.ts",
+      "sass": "./index.css",
+      "default": "./index.css"
+    },
+    "./*.css": {
+      "types": "./index.d.css.ts",
+      "sass": "./*.css",
+      "default": "./*.css"
+    },
+    "./*": {
+      "sass": "./*.css",
+      "default": "./*.css"
+    },
+    "./files/*": {
+      "sass": "./files/*",
+      "default": "./files/*"
+    },
+    "./metadata.json": "./metadata.json",
+    "./package.json": "./package.json",
+    "./LICENSE": "./LICENSE",
+    "./OFL.txt": "./OFL.txt"
+  },
+  "files": [
+    "*.css",
+    "*.d.css.ts",
+    "files",
+    "metadata.json",
+    "LICENSE",
+    "OFL.txt",
+    "README.md"
+  ],
   "scripts": {
-    "check": "pnpm gen && tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "pnpm build",
+    "check": "pnpm build && tsc --noEmit",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "format": "biome format --write"
@@ -14,15 +54,22 @@
     "pyidaungsu",
     "font",
     "css",
+    "webfont",
+    "self-hosted",
     "burmese font",
-    "myanmar font"
+    "myanmar font",
+    "burmese",
+    "myanmar"
   ],
   "author": "Hypertant",
-  "license": "MIT",
+  "license": "(MIT AND OFL-1.1)",
   "homepage": "https://github.com/hypertant/pyidaungsu",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hypertant/pyidaungsu.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devEngines": {
     "packageManager": {
@@ -34,6 +81,7 @@
   "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wawoff2": "^2.0.1"
   }
 }

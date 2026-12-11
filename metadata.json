@@ -1,0 +1,16 @@
+{
+  "id": "pyidaungsu",
+  "family": "Pyidaungsu",
+  "weights": [400, 700],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "2.053",
+  "lastModified": "2026-12-11",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2014 by MCF. All rights reserved. Copyright (c) 2016 by MCF. All rights reserved."
+  },
+  "source": "MCF (Myanmar Computer Federation)"
+}

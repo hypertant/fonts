@@ -235,6 +235,18 @@ importers:
       '@heroui/styles':
         specifier: ^3.2.9
         version: 3.2.9(tailwindcss@4.3.5)
+      '@hypertant/aka01':
+        specifier: workspace:*
+        version: link:../aka01
+      '@hypertant/myanmar3':
+        specifier: workspace:*
+        version: link:../myanmar3
+      '@hypertant/padauk':
+        specifier: workspace:*
+        version: link:../padauk
+      '@hypertant/pyidaungsu':
+        specifier: workspace:*
+        version: link:../pyidaungsu
       '@tabler/icons-react':
         specifier: ^3.57.0
         version: 3.57.0(react@19.3.1)

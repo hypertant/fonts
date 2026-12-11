@@ -51,13 +51,41 @@ Pyidaungsu has regular (400) and bold (700) cuts only. It is not a variable font
 
 ### Numbers variant
 
-`numbers.css` exposes the same typeface as the separate `Pyidaungsu Numbers` family. In this cut, ASCII digits (`0`–`9`) are drawn with Pyidaungsu's Myanmar numeral shapes.
+The default `pyidaungsu` import already supports normal digits: ASCII `0`–`9` render as Latin digits, and Myanmar digit characters `၀`–`၉` render as Myanmar digits.
+
+`numbers.css` is a separate family called `Pyidaungsu Numbers`, where ASCII digits are drawn with Pyidaungsu's Myanmar numeral shapes:
+
+```js
+import "pyidaungsu";
+import "pyidaungsu/numbers.css";
+```
 
 ```css
 .burmese-numbers {
   font-family: "Pyidaungsu Numbers", "Pyidaungsu", sans-serif;
 }
 ```
+
+| Markup | `font-family: "Pyidaungsu"` | `font-family: "Pyidaungsu Numbers", "Pyidaungsu"` |
+| ------ | --------------------------- | ------------------------------------------------- |
+| `123`  | `123`                       | `၁၂၃`                                             |
+| `၁၂၃`  | `၁၂၃`                       | `၁၂၃`                                             |
+
+Importing `numbers.css` does **not** change `font-family: "Pyidaungsu"` automatically. Because `"Pyidaungsu"` already contains ASCII digit glyphs, the numbers family must come first in the stack:
+
+```css
+/* Does not use the numbers variant: 123 stays 123 */
+body {
+  font-family: "Pyidaungsu", "Myanmar Text", sans-serif;
+}
+
+/* Uses the numbers variant: 123 renders as ၁၂၃ */
+body {
+  font-family: "Pyidaungsu Numbers", "Pyidaungsu", "Myanmar Text", sans-serif;
+}
+```
+
+`Pyidaungsu Numbers` only has a 400 cut. Applying it to all body text means bold text is synthesised by the browser instead of using the real Pyidaungsu Bold. Apply it to specific elements or spans if you want to keep real bold text elsewhere on the page.
 
 ## What's included
 

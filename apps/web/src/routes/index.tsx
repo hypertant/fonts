@@ -1,34 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const FONTS = [
-  { name: "Aka01", package: "@hypertant/aka01" },
-  { name: "Myanmar3", package: "@hypertant/myanmar3" },
-  { name: "Padauk", package: "@hypertant/padauk" },
-  { name: "Pyidaungsu", package: "@hypertant/pyidaungsu" }
-];
+const DEFAULT_PREVIEW = "သင်္ကြန်ဟူသော ဝေါဟာရသည် သင်္ကန္တခေါ် ပါဠိဘာသာ၊ သင်္ကြန္တခေါ် သက္ကတဘာသာမှ သက်ဆင်းလာသော ဝေါဟာရဖြစ်သည်။ သင်္ကန္တ၊ သင်္ကြန္တဟူသည် ကူးပြောင်းခြင်းဟု အနက်အဓိပ္ပာယ်ရသည်။ တပေါင်းလတွင် မြန်မာနှစ် တစ်နှစ်ကုန်ဆုံးကာ နှစ်ဟောင်းကုန်၍ တန်ခူးလတွင် နှစ်သစ်ကြုံရသောကာလ၊ နှစ်သစ်ကူးပြောင်းသောကာလဟု ဆိုလိုရင်းဖြစ်သည်။"
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
     <main>
-      <p className="eyebrow">Hypertant Fonts</p>
-      <h1>မြန်မာစာ ဖောင့်များ</h1>
-      <p className="lead">
-        A collection of standardized Myanmar fonts, each available as a small
-        npm package with simple CSS imports.
-      </p>
-
-      <h2>Fonts</h2>
-      <ul className="fonts">
-        {FONTS.map((font) => (
-          <li key={font.package}>
-            <a href={`https://www.npmjs.com/package/${font.package}`}>
-              {font.name}
-            </a>
-          </li>
-        ))}
-      </ul>
 
       <h2>License</h2>
       <p>

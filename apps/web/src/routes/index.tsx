@@ -14,7 +14,7 @@ function Home() {
       <p className="eyebrow">Hypertant Fonts</p>
       <h1>မြန်မာစာ ဖောင့်များ</h1>
       <p className="lead">
-        A collection of self-hostable Myanmar fonts, each packaged as a small
+        A collection of standardized Myanmar fonts, each available as a small
         npm package with simple CSS imports.
       </p>
 

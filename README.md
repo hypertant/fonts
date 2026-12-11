@@ -1,8 +1,8 @@
 # Fonts
 
-A collection of standardlized Myanmar fonts, each packaged as a small npm package with simple CSS imports.
+A collection of standardized Myanmar fonts, each available as a small npm package with simple CSS imports.
 
-For more information, visit [fonts.hypertant.com](https://fonts.hypertant.com)
+For more information, visit [fonts.hypertant.com](https://fonts.hypertant.com).
 
 ## Fonts
 

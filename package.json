@@ -3,30 +3,30 @@
   "version": "1.0.0",
   "description": "Self-host the Pyidaungsu Myanmar font with simple CSS imports.",
   "type": "module",
-  "main": "index.css",
-  "style": "index.css",
-  "types": "index.d.css.ts",
+  "main": "src/index.css",
+  "style": "src/index.css",
+  "types": "src/index.d.css.ts",
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "exports": {
     ".": {
-      "types": "./index.d.css.ts",
-      "sass": "./index.css",
-      "default": "./index.css"
+      "types": "./src/index.d.css.ts",
+      "sass": "./src/index.css",
+      "default": "./src/index.css"
     },
     "./*.css": {
-      "types": "./index.d.css.ts",
-      "sass": "./*.css",
-      "default": "./*.css"
+      "types": "./src/index.d.css.ts",
+      "sass": "./src/*.css",
+      "default": "./src/*.css"
     },
     "./*": {
-      "sass": "./*.css",
-      "default": "./*.css"
+      "sass": "./src/*.css",
+      "default": "./src/*.css"
     },
     "./files/*": {
-      "sass": "./files/*",
-      "default": "./files/*"
+      "sass": "./src/files/*",
+      "default": "./src/files/*"
     },
     "./metadata.json": "./metadata.json",
     "./package.json": "./package.json",
@@ -34,17 +34,16 @@
     "./OFL.txt": "./OFL.txt"
   },
   "files": [
-    "*.css",
-    "*.d.css.ts",
-    "files",
+    "src/*.css",
+    "src/*.d.css.ts",
+    "src/files",
     "metadata.json",
     "LICENSE",
     "OFL.txt",
     "README.md"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "prepublishOnly": "pnpm build",
+    "build": "node src/build.mjs",
     "check": "pnpm build && tsc --noEmit",
     "lint": "biome check",
     "lint:fix": "biome check --write",

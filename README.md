@@ -69,8 +69,8 @@ Pyidaungsu has no true italic cut. `wght-italic.css` loads the roman faces, so b
 
 ## What's included
 
-- `files/*.woff2` — the web font files
-- `*.css` — ready-to-use `@font-face` declarations
+- `src/files/*.woff2` — the web font files
+- `src/*.css` — ready-to-use `@font-face` declarations
 - `metadata.json` — family, weights, styles and license metadata
 - `OFL.txt` — the SIL Open Font License for the font files
 

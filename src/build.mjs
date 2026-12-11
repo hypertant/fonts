@@ -3,8 +3,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compress } from "wawoff2";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const filesDir = join(root, "files");
+const src = dirname(fileURLToPath(import.meta.url));
+const filesDir = join(src, "files");
 
 const fonts = [
   {
@@ -61,13 +61,15 @@ const stylesheets = {
 await mkdir(filesDir, { recursive: true });
 
 for (const font of fonts) {
-  const input = await readFile(join(root, "src", "fonts", font.source));
+  const input = await readFile(join(src, "fonts", font.source));
   const output = await compress(input);
   await writeFile(join(filesDir, font.file), output);
-  console.log(`${font.source} -> files/${font.file} (${output.length} bytes)`);
+  console.log(
+    `${font.source} -> src/files/${font.file} (${output.length} bytes)`
+  );
 }
 
 for (const [name, css] of Object.entries(stylesheets)) {
-  await writeFile(join(root, name), css);
-  console.log(`generated ${name}`);
+  await writeFile(join(src, name), css);
+  console.log(`generated src/${name}`);
 }

@@ -40,7 +40,9 @@ apps/<font>/
 Commands:
 
 ```sh
-pnpm fonts build <dir|--all>
-pnpm fonts check <dir|--all>
+pnpm fonts build <name>
+pnpm fonts build --all
+pnpm fonts check <name>
+pnpm fonts check --all
 pnpm fonts publish <name> [pnpm publish flags]
 ```

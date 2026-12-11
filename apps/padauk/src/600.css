@@ -1,0 +1,8 @@
+/* padauk-600-normal */
+@font-face {
+  font-family: "Padauk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("./files/padauk-600-normal.woff2") format("woff2");
+}

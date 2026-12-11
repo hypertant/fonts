@@ -8,6 +8,7 @@ For more information, visit [fonts.hypertant.com](https://fonts.hypertant.com).
 
 - [Aka01](https://www.npmjs.com/package/@hypertant/aka01)
 - [Myanmar3](https://www.npmjs.com/package/@hypertant/myanmar3)
+- [Padauk](https://www.npmjs.com/package/@hypertant/padauk)
 - [Pyidaungsu](https://www.npmjs.com/package/@hypertant/pyidaungsu)
 
 ## License

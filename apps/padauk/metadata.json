@@ -1,0 +1,16 @@
+{
+  "id": "padauk",
+  "family": "Padauk",
+  "weights": [400, 500, 600, 700, 800],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "6.000",
+  "lastModified": "2026-12-11",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2001-2025 SIL Global (https://www.sil.org/) with Reserved Font Names \"Padauk\", \"Namkio\", \"Deemawso\", and \"SIL\"."
+  },
+  "source": "SIL Global"
+}

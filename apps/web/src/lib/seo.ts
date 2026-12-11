@@ -47,6 +47,10 @@ const KEYWORDS = [
   "myanmar3 font",
   "myanmar nlp font",
   "@hypertant/myanmar3",
+  "padauk",
+  "padauk font",
+  "sil font",
+  "@hypertant/padauk",
   "pyidaungsu",
   "pyidaungsu font",
   "@hypertant/pyidaungsu"

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 const FONTS = [
   { name: "Aka01", package: "@hypertant/aka01" },
   { name: "Myanmar3", package: "@hypertant/myanmar3" },
+  { name: "Padauk", package: "@hypertant/padauk" },
   { name: "Pyidaungsu", package: "@hypertant/pyidaungsu" }
 ];
 

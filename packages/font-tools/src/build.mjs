@@ -1,11 +1,4 @@
-import {
-  copyFile,
-  mkdir,
-  readdir,
-  readFile,
-  rm,
-  writeFile
-} from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compress } from "wawoff2";
 import { readFontConfig } from "./config.mjs";
@@ -18,7 +11,7 @@ function fontFace(font) {
     "  font-style: normal;",
     "  font-display: swap;",
     `  font-weight: ${font.weight};`,
-    `  src: url("./files/${font.file}") format("woff2");`,
+    `  src: url("./woff2/${font.file}") format("woff2");`,
     "}",
     ""
   ].join("\n");
@@ -33,7 +26,6 @@ function packageJson({ metadata, version }) {
 
   const isLgpl = /LGPL/i.test(licenseType);
   const licenseFile = isLgpl ? "LGPL.txt" : "OFL.txt";
-  const publishSourceFonts = metadata.publishSourceFonts === true;
   const keywords = [
     id,
     ...(metadata.keywords ?? []),
@@ -61,18 +53,10 @@ function packageJson({ metadata, version }) {
       sass: "./src/*.css",
       default: "./src/*.css"
     },
-    "./files/*": {
-      sass: "./src/files/*",
-      default: "./src/files/*"
+    "./woff2/*": {
+      sass: "./src/woff2/*",
+      default: "./src/woff2/*"
     },
-    ...(publishSourceFonts
-      ? {
-          "./fonts/*": {
-            sass: "./src/fonts/*",
-            default: "./src/fonts/*"
-          }
-        }
-      : {}),
     "./metadata.json": "./metadata.json",
     "./package.json": "./package.json",
     "./LICENSE": "./LICENSE",
@@ -82,8 +66,7 @@ function packageJson({ metadata, version }) {
   const files = [
     "src/*.css",
     "src/*.d.css.ts",
-    "src/files",
-    ...(publishSourceFonts ? ["src/fonts"] : []),
+    "src/woff2",
     "metadata.json",
     "LICENSE",
     licenseFile,
@@ -130,18 +113,18 @@ export async function buildFont(dir) {
   const { root, metadata, version, fonts } = await readFontConfig(dir);
   const dist = join(root, "dist");
   const srcDir = join(dist, "src");
-  const filesDir = join(srcDir, "files");
+  const distWoff2Dir = join(srcDir, "woff2");
   const woff2Dir = join(root, "woff2");
 
   await rm(dist, { recursive: true, force: true });
-  await mkdir(filesDir, { recursive: true });
+  await mkdir(distWoff2Dir, { recursive: true });
   await mkdir(woff2Dir, { recursive: true });
 
   for (const font of fonts) {
     const input = await readFile(join(root, "tts", font.source));
     const output = await compress(input);
     await writeFile(join(woff2Dir, font.file), output);
-    await writeFile(join(filesDir, font.file), output);
+    await writeFile(join(distWoff2Dir, font.file), output);
     console.log(
       `${font.source} -> woff2/${font.file} (${output.length} bytes)`
     );
@@ -170,16 +153,6 @@ export async function buildFont(dir) {
   await copyIfExists(root, dist, "OFL.txt");
   await copyIfExists(root, dist, "LGPL.txt");
   await copyIfExists(root, dist, "metadata.json");
-
-  if (metadata.publishSourceFonts === true) {
-    const fontsDir = join(srcDir, "fonts");
-    await mkdir(fontsDir, { recursive: true });
-    const entries = await readdir(join(root, "tts"));
-    for (const entry of entries) {
-      if (!entry.endsWith(".ttf")) continue;
-      await copyFile(join(root, "tts", entry), join(fontsDir, entry));
-    }
-  }
 
   await writeFile(
     join(dist, "package.json"),

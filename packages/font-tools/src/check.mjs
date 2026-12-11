@@ -27,7 +27,7 @@ export async function checkFont(dir) {
   for (const font of fonts) {
     sheets.add(`${font.stylesheet}.css`);
     await requireFile(join(root, "woff2", font.file));
-    await requireFile(join(dist, "src", "files", font.file));
+    await requireFile(join(dist, "src", "woff2", font.file));
   }
 
   for (const sheet of sheets) {
@@ -37,13 +37,7 @@ export async function checkFont(dir) {
   const licenseFile = /LGPL/i.test(metadata.license?.type ?? "")
     ? "LGPL.txt"
     : "OFL.txt";
-  for (const file of [
-    "README.md",
-    "LICENSE",
-    "metadata.json",
-    licenseFile,
-    ...(metadata.publishSourceFonts === true ? ["src/fonts"] : [])
-  ]) {
+  for (const file of ["README.md", "LICENSE", "metadata.json", licenseFile]) {
     await requireFile(join(dist, file));
   }
 

@@ -34,15 +34,13 @@ apps/<font>/
 - `variant` names a separate stylesheet (`numbers.css`) and adds the variant to
   the WOFF2 filename.
 - `inIndex: false` keeps a family out of `index.css`.
-- `publishSourceFonts: true` copies `tts/*.ttf` into `dist/src/fonts` for
-  licenses that require shipping the source.
 
 Commands:
 
 ```sh
-pnpm fonts build <name>
-pnpm fonts build --all
-pnpm fonts check <name>
-pnpm fonts check --all
-pnpm fonts publish <name> [pnpm publish flags]
+pnpm font build <name>
+pnpm font build --all
+pnpm font check <name>
+pnpm font check --all
+pnpm font publish <name> [pnpm publish flags]
 ```

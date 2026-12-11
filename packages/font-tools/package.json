@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "bin": {
-    "fonts": "./bin/fonts.mjs"
+    "font": "./bin/font.mjs"
   },
   "scripts": {
-    "check": "node --check bin/fonts.mjs && node --check src/cli.mjs && node --check src/build.mjs"
+    "check": "node --check bin/font.mjs && node --check src/cli.mjs && node --check src/build.mjs"
   },
   "dependencies": {
     "wawoff2": "^2.0.1"

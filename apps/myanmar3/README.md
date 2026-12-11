@@ -53,7 +53,8 @@ italic font. The browser will fake bold and italics.
 Code and CSS: MIT. Font files: GNU Lesser General Public License 2.1 or later.
 See [`LICENSE`](./LICENSE) and [`LGPL.txt`](./LGPL.txt).
 
-Myanmar3 is copyright (c) 2005 by Myanmar NLP. The original TTF is included at
-`src/fonts/Myanmar3.ttf` to satisfy the LGPL source requirement.
+Myanmar3 is copyright (c) 2005 by Myanmar NLP. The original TTF is available in
+the source repository at `tts/Myanmar3.ttf` to satisfy the LGPL source
+requirement.
 
 Built by [Sithu Khant](https://github.com/sithu-khant) at [Hypertant](https://hypertant.com).

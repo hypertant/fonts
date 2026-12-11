@@ -10,12 +10,12 @@ import {
 import { publishFont } from "./publish.mjs";
 
 const USAGE = `Usage:
-  pnpm fonts -h | --help
-  pnpm fonts build <name>
-  pnpm fonts build --all
-  pnpm fonts check <name>
-  pnpm fonts check --all
-  pnpm fonts publish <name> [--dry-run] [--no-git-checks] [--tag <tag>]
+  pnpm font -h | --help
+  pnpm font build <name>
+  pnpm font build --all
+  pnpm font check <name>
+  pnpm font check --all
+  pnpm font publish <name> [--dry-run] [--no-git-checks] [--tag <tag>]
 `;
 
 async function dirsFor(target) {

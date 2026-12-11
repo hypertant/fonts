@@ -23,11 +23,11 @@ pnpm --filter @hypertant/pyidaungsu build # build one font
 
 pnpm --filter @hypertant/pyidaungsu publish
 # or
-pnpm fonts publish @hypertant/pyidaungsu
+pnpm font publish @hypertant/pyidaungsu
 ```
 
 `pnpm publish` treats its positional argument as a folder, so publish through
-`--filter` (or the `pnpm fonts publish` shortcut). The npm version lives in the
+`--filter` (or the `pnpm font publish` shortcut). The npm version lives in the
 font's `package.json`.
 
 ## License

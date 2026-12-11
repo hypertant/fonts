@@ -14,6 +14,5 @@
   },
   "source": "Myanmar NLP",
   "keywords": ["myanmar nlp"],
-  "publishSourceFonts": true,
   "fonts": [{ "source": "Myanmar3.ttf", "weight": 400 }]
 }

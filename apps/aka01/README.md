@@ -30,6 +30,10 @@ Or import it directly in CSS:
 
 ```css
 @import "@hypertant/aka01";
+
+body {
+  font-family: "Aka01", "Myanmar Text", sans-serif;
+}
 ```
 
 Use one method, not both.

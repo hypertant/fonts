@@ -30,6 +30,10 @@ Or import it directly in CSS:
 
 ```css
 @import "@hypertant/padauk";
+
+body {
+  font-family: "Padauk", "Myanmar Text", sans-serif;
+}
 ```
 
 Use one method, not both.

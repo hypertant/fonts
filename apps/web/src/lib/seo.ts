@@ -6,7 +6,51 @@ const DEFAULT_IMAGE = "/og-image.png";
 const IMAGE_WIDTH = "1200";
 const IMAGE_HEIGHT = "630";
 
-const KEYWORDS = "Fonts";
+const KEYWORDS = [
+  "myanmar fonts",
+  "burmese fonts",
+  "myanmar font",
+  "burmese font",
+  "myanmar unicode fonts",
+  "burmese unicode fonts",
+  "myanmar unicode font",
+  "burmese unicode font",
+  "standard myanmar fonts",
+  "standard burmese fonts",
+  "myanmar font collection",
+  "burmese font collection",
+  "myanmar fonts collection",
+  "burmese fonts collection",
+  "myanmar typography",
+  "burmese typography",
+  "myanmar webfonts",
+  "burmese webfonts",
+  "myanmar web fonts",
+  "burmese web fonts",
+  "myanmar font css",
+  "burmese font css",
+  "myanmar fonts npm",
+  "burmese fonts npm",
+  "myanmar font npm package",
+  "burmese font npm package",
+  "myanmar fonts npm packages",
+  "burmese fonts npm packages",
+  "myanmar font package",
+  "burmese font package",
+  "standard font collection",
+  "hypertant fonts",
+  "@hypertant/fonts",
+  "aka01",
+  "aka01 font",
+  "@hypertant/aka01",
+  "myanmar3",
+  "myanmar3 font",
+  "myanmar nlp font",
+  "@hypertant/myanmar3",
+  "pyidaungsu",
+  "pyidaungsu font",
+  "@hypertant/pyidaungsu"
+].join(", ");
 
 interface Props {
   title: string;

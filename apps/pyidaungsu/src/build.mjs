@@ -8,19 +8,19 @@ const filesDir = join(src, "files");
 
 const fonts = [
   {
-    source: "regular.ttf",
+    source: "Pyidaungsu-Regular.ttf",
     file: "pyidaungsu-400-normal.woff2",
     family: "Pyidaungsu",
     weight: 400
   },
   {
-    source: "bold.ttf",
+    source: "Pyidaungsu-Bold.ttf",
     file: "pyidaungsu-700-normal.woff2",
     family: "Pyidaungsu",
     weight: 700
   },
   {
-    source: "numbers.ttf",
+    source: "Pyidaungsu-Numbers.ttf",
     file: "pyidaungsu-numbers-400-normal.woff2",
     family: "Pyidaungsu Numbers",
     weight: 400

@@ -1,6 +1,6 @@
 {
   "name": "pyidaungsu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Self-host the Pyidaungsu Myanmar font with simple CSS imports.",
   "type": "module",
   "main": "src/index.css",

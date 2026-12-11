@@ -1,4 +1,11 @@
-import { buttonVariants, Card, Chip, Link } from "@heroui/react";
+import {
+  buttonVariants,
+  Card,
+  Link,
+  ToggleButton,
+  ToggleButtonGroup
+} from "@heroui/react";
+import { useState } from "react";
 
 import type { Font } from "#/lib/fonts";
 
@@ -12,6 +19,8 @@ function fontStack(name: string) {
 }
 
 export function FontCard({ font, preview }: FontCardProps) {
+  const [weight, setWeight] = useState(font.weight[0] ?? 400);
+
   return (
     <Card className="w-full">
       <Card.Header>
@@ -23,20 +32,40 @@ export function FontCard({ font, preview }: FontCardProps) {
             <Card.Description>{font.package}</Card.Description>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            {font.weight.map((weight) => (
-              <Chip key={weight} size="sm" variant="soft">
-                {weight}
-              </Chip>
+          <ToggleButtonGroup
+            aria-label={`${font.name} weight`}
+            className="gap-1.5"
+            disallowEmptySelection
+            isDetached
+            selectedKeys={new Set([String(weight)])}
+            selectionMode="single"
+            size="sm"
+            onSelectionChange={(keys) => {
+              const [next] = keys;
+
+              if (next !== undefined) {
+                setWeight(Number(next));
+              }
+            }}
+          >
+            {font.weight.map((option) => (
+              <ToggleButton
+                className="h-6 rounded-2xl px-2.5 text-xs"
+                id={String(option)}
+                key={option}
+                style={{ fontWeight: option }}
+              >
+                {option}
+              </ToggleButton>
             ))}
-          </div>
+          </ToggleButtonGroup>
         </div>
       </Card.Header>
 
       <Card.Content>
         <p
           className="min-h-24 whitespace-pre-wrap text-lg leading-loose sm:text-xl"
-          style={{ fontFamily: fontStack(font.name) }}
+          style={{ fontFamily: fontStack(font.name), fontWeight: weight }}
         >
           {preview}
         </p>
@@ -44,7 +73,7 @@ export function FontCard({ font, preview }: FontCardProps) {
 
       <Card.Footer>
         <Link
-          className={buttonVariants({ size: "sm", variant: "secondary" })}
+          className={buttonVariants({ size: "sm", variant: "ghost", className: "text-accent" })}
           href={font.url}
           rel="noreferrer"
           target="_blank"

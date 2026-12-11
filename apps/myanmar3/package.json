@@ -1,0 +1,82 @@
+{
+  "name": "@hypertant/myanmar3",
+  "version": "0.1.0",
+  "description": "Myanmar3 Myanmar font with simple CSS imports.",
+  "type": "module",
+  "main": "src/index.css",
+  "style": "src/index.css",
+  "types": "src/index.d.css.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.css.ts",
+      "sass": "./src/index.css",
+      "default": "./src/index.css"
+    },
+    "./*.css": {
+      "types": "./src/index.d.css.ts",
+      "sass": "./src/*.css",
+      "default": "./src/*.css"
+    },
+    "./*": {
+      "sass": "./src/*.css",
+      "default": "./src/*.css"
+    },
+    "./files/*": {
+      "sass": "./src/files/*",
+      "default": "./src/files/*"
+    },
+    "./fonts/*": {
+      "sass": "./src/fonts/*",
+      "default": "./src/fonts/*"
+    },
+    "./metadata.json": "./metadata.json",
+    "./package.json": "./package.json",
+    "./LICENSE": "./LICENSE",
+    "./LGPL.txt": "./LGPL.txt"
+  },
+  "files": [
+    "src/*.css",
+    "src/*.d.css.ts",
+    "src/files",
+    "src/fonts",
+    "metadata.json",
+    "LICENSE",
+    "LGPL.txt",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node src/build.mjs",
+    "prepublishOnly": "pnpm build",
+    "check": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "keywords": [
+    "myanmar3",
+    "myanmar nlp",
+    "font",
+    "css",
+    "webfont",
+    "burmese font",
+    "myanmar font",
+    "burmese",
+    "myanmar"
+  ],
+  "author": "Hypertant",
+  "license": "(MIT AND LGPL-2.1-or-later)",
+  "homepage": "https://github.com/hypertant/fonts/tree/main/apps/myanmar3",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hypertant/fonts.git",
+    "directory": "apps/myanmar3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "wawoff2": "^2.0.1"
+  }
+}

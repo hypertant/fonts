@@ -1,0 +1,16 @@
+{
+  "id": "myanmar3",
+  "family": "Myanmar3",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.358",
+  "lastModified": "2026-12-11",
+  "license": {
+    "type": "LGPL-2.1-or-later",
+    "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+    "attribution": "Copyright (c) Myanmar NLP, 2005."
+  },
+  "source": "Myanmar NLP"
+}

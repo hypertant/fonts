@@ -36,6 +36,20 @@ h1 {
   font-size: 1.15rem;
 }
 
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.fonts {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.fonts li + li {
+  margin-top: 0.25rem;
+}
+
 .note {
   margin-top: 2rem;
   padding-top: 1.5rem;

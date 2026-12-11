@@ -14,8 +14,9 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1"
       },
       ...seo({
-        title: "Burmese Fonts",
-        description: ""
+        title: "Myanmar Fonts",
+        description:
+          "Standardlized Myanmar fonts, each packaged as a small npm package with simple CSS imports."
       })
     ],
     links: [

@@ -17,6 +17,7 @@
     "lint:fix": "biome check --write ."
   },
   "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@hypertant/aka01": "workspace:*",

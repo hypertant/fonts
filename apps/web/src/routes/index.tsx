@@ -1,4 +1,4 @@
-import { TextArea } from "@heroui/react";
+import { Input } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -7,8 +7,7 @@ import { SiteHeader } from "#/components/site-header";
 import { COMPANY } from "#/lib/config";
 import { FONTS } from "#/lib/fonts";
 
-export const DEFAULT_PREVIEW =
-  "သင်္ကြန်ဟူသော ဝေါဟာရသည် သင်္ကန္တခေါ် ပါဠိဘာသာ၊ သင်္ကြန္တခေါ် သက္ကတဘာသာမှ သက်ဆင်းလာသော ဝေါဟာရဖြစ်သည်။ သင်္ကန္တ၊ သင်္ကြန္တဟူသည် ကူးပြောင်းခြင်းဟု အနက်အဓိပ္ပာယ်ရသည်။ တပေါင်းလတွင် မြန်မာနှစ် တစ်နှစ်ကုန်ဆုံးကာ နှစ်ဟောင်းကုန်၍ တန်ခူးလတွင် နှစ်သစ်ကြုံရသောကာလ၊ နှစ်သစ်ကူးပြောင်းသောကာလဟု ဆိုလိုရင်းဖြစ်သည်။";
+export const DEFAULT_PREVIEW = "သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -27,11 +26,9 @@ function Home() {
           </h1>
         </div>
 
-        <TextArea
+        <Input
           aria-label="Font preview text"
-          className="min-h-28"
           fullWidth
-          rows={4}
           value={preview}
           onChange={(event) => setPreview(event.target.value)}
         />

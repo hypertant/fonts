@@ -4,6 +4,7 @@ import {
   ToggleButtonGroup,
   useOverlayState
 } from "@heroui/react";
+import { IconStar, IconStarFilled } from "@tabler/icons-react";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,8 +14,10 @@ import type { Font } from "#/lib/fonts";
 interface FontCardProps {
   font: Font;
   fontSize: number;
+  isFavorite: boolean;
   lineHeight: number;
   preview: string;
+  onToggleFavorite: () => void;
 }
 
 function fontStack(name: string) {
@@ -50,8 +53,10 @@ async function loadWeight(name: string, weight: number, text: string) {
 export function FontCard({
   font,
   fontSize,
+  isFavorite,
   lineHeight,
-  preview
+  preview,
+  onToggleFavorite
 }: FontCardProps) {
   const initialWeight = font.weight[0] ?? 400;
   const [weight, setWeight] = useState(initialWeight);
@@ -156,6 +161,27 @@ export function FontCard({
                 onChange={setIsItalic}
               >
                 <span className="italic">Italic</span>
+              </ToggleButton>
+
+              <ToggleButton
+                aria-label={
+                  isFavorite
+                    ? `Remove ${font.name} from favorites`
+                    : `Add ${font.name} to favorites`
+                }
+                className="h-6 rounded-2xl px-2.5"
+                isSelected={isFavorite}
+                onChange={onToggleFavorite}
+              >
+                {isFavorite ? (
+                  <IconStarFilled
+                    aria-hidden="true"
+                    className="text-warning"
+                    size={16}
+                  />
+                ) : (
+                  <IconStar aria-hidden="true" size={16} />
+                )}
               </ToggleButton>
             </div>
           </div>

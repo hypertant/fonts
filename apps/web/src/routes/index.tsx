@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { FontCard } from "#/components/font-card";
 import { SiteHeader } from "#/components/site-header";
 import { COMPANY } from "#/lib/config";
+import { useFavorites } from "#/lib/favorites";
 import { FONTS } from "#/lib/fonts";
 
 export const DEFAULT_PREVIEW =
@@ -72,12 +73,21 @@ function Home() {
   const [fontSize, setFontSize] = useState(16);
   const [lineHeight, setLineHeight] = useState(1.8);
   const [search, setSearch] = useState("");
+  const { favorites, toggleFavorite } = useFavorites();
   const listRef = useRef<HTMLElement>(null);
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
   const query = search.trim().toLowerCase();
-  const visibleFonts = query
+  const matchingFonts = query
     ? FONTS.filter((font) => font.name.toLowerCase().includes(query))
     : FONTS;
+  const visibleFavorites = favorites.flatMap((id) => {
+    const font = matchingFonts.find((candidate) => candidate.id === id);
+
+    return font ? [font] : [];
+  });
+  const visibleFonts = matchingFonts.filter(
+    (font) => !favorites.includes(font.id)
+  );
   const totalPages = Math.max(1, Math.ceil(visibleFonts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageFonts = visibleFonts.slice(
@@ -200,28 +210,48 @@ function Home() {
         />
       </section>
 
-      <section
-        aria-label="Available fonts"
-        className="flex scroll-mt-6 flex-col gap-4"
-        ref={listRef}
-      >
-        {visibleFonts.length > 0 ? (
-          pageFonts.map((font) => (
+      {visibleFavorites.length > 0 && (
+        <section aria-label="Favorite fonts" className="flex flex-col gap-4">
+          <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
+            Favorites
+          </h2>
+
+          {visibleFavorites.map((font) => (
             <FontCard
               font={font}
               fontSize={fontSize}
+              isFavorite
               key={font.package}
               lineHeight={lineHeight}
               preview={previewText}
+              onToggleFavorite={() => toggleFavorite(font.id)}
             />
-          ))
-        ) : (
-          <p className="text-sm text-muted">
-            No fonts match “{search.trim()}”.
-          </p>
-        )}
+          ))}
+        </section>
+      )}
 
-        {visibleFonts.length > 0 && (
+      {visibleFonts.length > 0 && (
+        <section
+          aria-label="All fonts"
+          className="flex scroll-mt-6 flex-col gap-4"
+          ref={listRef}
+        >
+          <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
+            All fonts
+          </h2>
+
+          {pageFonts.map((font) => (
+            <FontCard
+              font={font}
+              fontSize={fontSize}
+              isFavorite={favorites.includes(font.id)}
+              key={font.package}
+              lineHeight={lineHeight}
+              preview={previewText}
+              onToggleFavorite={() => toggleFavorite(font.id)}
+            />
+          ))}
+
           <Pagination className="justify-center" size="sm">
             <Pagination.Content className="self-center">
               <Pagination.Item>
@@ -263,8 +293,12 @@ function Home() {
               </Pagination.Item>
             </Pagination.Content>
           </Pagination>
-        )}
-      </section>
+        </section>
+      )}
+
+      {matchingFonts.length === 0 && (
+        <p className="text-sm text-muted">No fonts match “{search.trim()}”.</p>
+      )}
 
       <footer className="border-t border-border/70 pt-6 text-xs text-muted">
         <p>

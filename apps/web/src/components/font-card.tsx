@@ -12,6 +12,8 @@ import type { Font } from "#/lib/fonts";
 
 interface FontCardProps {
   font: Font;
+  fontSize: number;
+  lineHeight: number;
   preview: string;
 }
 
@@ -45,7 +47,12 @@ async function loadWeight(name: string, weight: number, text: string) {
     .catch(() => undefined);
 }
 
-export function FontCard({ font, preview }: FontCardProps) {
+export function FontCard({
+  font,
+  fontSize,
+  lineHeight,
+  preview
+}: FontCardProps) {
   const initialWeight = font.weight[0] ?? 400;
   const [weight, setWeight] = useState(initialWeight);
   const [renderedWeight, setRenderedWeight] = useState(initialWeight);
@@ -156,11 +163,13 @@ export function FontCard({ font, preview }: FontCardProps) {
 
         <Card.Content>
           <p
-            className="min-h-24 whitespace-pre-wrap text-lg leading-loose sm:text-xl"
+            className="whitespace-pre-wrap"
             style={{
               fontFamily: fontStack(font.name),
+              fontSize: `${fontSize}px`,
               fontStyle: isItalic ? "italic" : "normal",
-              fontWeight: renderedWeight
+              fontWeight: renderedWeight,
+              lineHeight
             }}
           >
             {preview}

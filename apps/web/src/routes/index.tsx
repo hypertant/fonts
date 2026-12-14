@@ -1,4 +1,4 @@
-import { Input } from "@heroui/react";
+import { Input, Label, Slider } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   const [preview, setPreview] = useState(DEFAULT_PREVIEW);
+  const [fontSize, setFontSize] = useState(16);
+  const [lineHeight, setLineHeight] = useState(1.8);
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
 
   return (
@@ -33,11 +35,62 @@ function Home() {
           value={preview}
           onChange={(event) => setPreview(event.target.value)}
         />
+
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
+          <Slider
+            aria-label="Font size"
+            maxValue={32}
+            minValue={8}
+            step={1}
+            value={fontSize}
+            onChange={(value) => {
+              if (typeof value === "number") {
+                setFontSize(value);
+              }
+            }}
+          >
+            <Label>Font size</Label>
+            <Slider.Output>
+              {({ state }) => `${state.getThumbValueLabel(0)}px`}
+            </Slider.Output>
+            <Slider.Track>
+              <Slider.Fill />
+              <Slider.Thumb />
+            </Slider.Track>
+          </Slider>
+
+          <Slider
+            aria-label="Line height"
+            formatOptions={{ maximumFractionDigits: 1 }}
+            maxValue={2.6}
+            minValue={1.2}
+            step={0.1}
+            value={lineHeight}
+            onChange={(value) => {
+              if (typeof value === "number") {
+                setLineHeight(value);
+              }
+            }}
+          >
+            <Label>Line height</Label>
+            <Slider.Output />
+            <Slider.Track>
+              <Slider.Fill />
+              <Slider.Thumb />
+            </Slider.Track>
+          </Slider>
+        </div>
       </section>
 
       <section aria-label="Available fonts" className="flex flex-col gap-4">
         {FONTS.map((font) => (
-          <FontCard font={font} key={font.package} preview={previewText} />
+          <FontCard
+            font={font}
+            fontSize={fontSize}
+            key={font.package}
+            lineHeight={lineHeight}
+            preview={previewText}
+          />
         ))}
       </section>
 

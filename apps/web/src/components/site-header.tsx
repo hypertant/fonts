@@ -22,7 +22,11 @@ export function SiteHeader() {
   return (
     <header className="flex items-center justify-between gap-4">
       <a className="flex items-center gap-3" href="/">
-        <img alt={COMPANY.name} className="h-7 w-auto" src="/logo.svg" />
+        <img
+          alt={COMPANY.name}
+          className="h-7 w-auto select-none"
+          src="/logo.svg"
+        />
         <span className="text-lg font-semibold tracking-tight hidden md:inline">
           Fonts
         </span>

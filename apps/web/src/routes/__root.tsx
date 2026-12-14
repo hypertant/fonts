@@ -1,4 +1,6 @@
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { seo } from "#/lib/seo";
 import appCss from "../styles.css?url";
@@ -41,6 +43,18 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         suppressHydrationWarning
       >
         {children}
+
+        <TanStackDevtools
+          config={{ panelLocation: "bottom" }}
+          eventBusConfig={{ connectToServerBus: true }}
+          plugins={[
+            {
+              id: "tanstack-router",
+              name: "Router",
+              render: <TanStackRouterDevtoolsPanel />
+            }
+          ]}
+        />
 
         <Scripts />
       </body>

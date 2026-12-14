@@ -35,6 +35,9 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.3",
+    "@tanstack/devtools-vite": "^0.8.7",
+    "@tanstack/react-devtools": "^0.10.15",
+    "@tanstack/react-router-devtools": "^1.167.5",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

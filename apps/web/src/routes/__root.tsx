@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { ErrorComponent } from "#/components/error";
 import { NotFoundComponent } from "#/components/not-found";
+import { CLOUDFLARE_ANALYTICS_TOKEN } from "#/lib/config";
 import { seo } from "#/lib/seo";
 import { themeInitScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
@@ -29,7 +30,19 @@ export const Route = createRootRoute({
         href: appCss
       },
       { rel: "icon", href: "/favicon.ico" }
-    ]
+    ],
+    scripts:
+      CLOUDFLARE_ANALYTICS_TOKEN && import.meta.env.PROD
+        ? [
+          {
+            type: "module",
+            src: "https://static.cloudflareinsights.com/beacon.min.js",
+            "data-cf-beacon": JSON.stringify({
+              token: CLOUDFLARE_ANALYTICS_TOKEN
+            })
+          }
+        ]
+        : []
   }),
   shellComponent: RootDocument,
   notFoundComponent: NotFoundComponent,

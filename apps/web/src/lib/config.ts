@@ -1,11 +1,4 @@
-export const APP = {
-  timeZone: "Asia/Yangon",
-  currency: {
-    code: "MMK",
-    symbol: "Ks",
-    decimals: 0
-  }
-} as const;
+export const CLOUDFLARE_ANALYTICS_TOKEN = "88e9a052d6f045d49290b1dffa17c95d";
 
 export const COMPANY = {
   name: "Hypertant",

@@ -28,6 +28,13 @@ function styleExample(font: Font) {
 }`;
 }
 
+function italicExample(font: Font) {
+  return `.italic {
+  font-family: ${familyStack(font)};
+  font-style: italic;
+}`;
+}
+
 function cdnExample(font: Font) {
   return `<link
   rel="stylesheet"
@@ -194,6 +201,15 @@ export function FontDetailsDialog({
                   <CodeBlock code={cdnExample(font)} filename="index.html" />
                 </Tabs.Panel>
               </Tabs>
+            </Section>
+
+            <Section title="Italic">
+              <p className="text-xs text-muted">
+                {font.name} has no italic face, so the browser synthesizes it.
+                Add <code className="font-mono">font-style: italic;</code> where
+                needed.
+              </p>
+              <CodeBlock code={italicExample(font)} filename="styles.css" />
             </Section>
 
             <Section title="Imports">

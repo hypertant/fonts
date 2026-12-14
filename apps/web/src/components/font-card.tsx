@@ -53,6 +53,7 @@ export function FontCard({ font, preview }: FontCardProps) {
   const initialWeight = font.weight[0] ?? 400;
   const [weight, setWeight] = useState(initialWeight);
   const [renderedWeight, setRenderedWeight] = useState(initialWeight);
+  const [isItalic, setIsItalic] = useState(false);
   const requestedWeight = useRef(initialWeight);
   const details = useOverlayState();
 
@@ -108,33 +109,44 @@ export function FontCard({ font, preview }: FontCardProps) {
               <Card.Description>{font.package}</Card.Description>
             </div>
 
-            <ToggleButtonGroup
-              aria-label={`${font.name} weight`}
-              className="gap-1.5"
-              disallowEmptySelection
-              isDetached
-              selectedKeys={new Set([String(weight)])}
-              selectionMode="single"
-              size="sm"
-              onSelectionChange={(keys) => {
-                const [next] = keys;
+            <div className="flex flex-wrap items-center gap-2">
+              <ToggleButtonGroup
+                aria-label={`${font.name} weight`}
+                className="gap-1.5"
+                disallowEmptySelection
+                isDetached
+                selectedKeys={new Set([String(weight)])}
+                selectionMode="single"
+                size="sm"
+                onSelectionChange={(keys) => {
+                  const [next] = keys;
 
-                if (next !== undefined) {
-                  selectWeight(Number(next));
-                }
-              }}
-            >
-              {font.weight.map((option) => (
-                <ToggleButton
-                  className="h-6 rounded-2xl px-2.5 text-xs"
-                  id={String(option)}
-                  key={option}
-                  style={{ fontWeight: option }}
-                >
-                  {option}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
+                  if (next !== undefined) {
+                    selectWeight(Number(next));
+                  }
+                }}
+              >
+                {font.weight.map((option) => (
+                  <ToggleButton
+                    className="h-6 rounded-2xl px-2.5 text-xs"
+                    id={String(option)}
+                    key={option}
+                    style={{ fontWeight: option }}
+                  >
+                    {option}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+
+              <ToggleButton
+                aria-label={`${font.name} italic`}
+                className="h-6 rounded-2xl px-2.5 text-xs"
+                isSelected={isItalic}
+                onChange={setIsItalic}
+              >
+                <span className="italic">Italic</span>
+              </ToggleButton>
+            </div>
           </div>
         </Card.Header>
 
@@ -143,6 +155,7 @@ export function FontCard({ font, preview }: FontCardProps) {
             className="min-h-24 whitespace-pre-wrap text-lg leading-loose sm:text-xl"
             style={{
               fontFamily: fontStack(font.name),
+              fontStyle: isItalic ? "italic" : "normal",
               fontWeight: renderedWeight
             }}
           >

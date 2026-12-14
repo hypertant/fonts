@@ -7,6 +7,9 @@ For more information, visit [fonts.hypertant.com](https://fonts.hypertant.com).
 ## Fonts
 
 - [Aka01](https://www.npmjs.com/package/@hypertant/aka01)
+- [Myanmar Angoun](https://www.npmjs.com/package/@hypertant/myanmarangoun)
+- [Myanmar Chatu](https://www.npmjs.com/package/@hypertant/myanmarchatu)
+- [Myanmar Gantgaw](https://www.npmjs.com/package/@hypertant/myanmargantgaw)
 - [Myanmar3](https://www.npmjs.com/package/@hypertant/myanmar3)
 - [Padauk](https://www.npmjs.com/package/@hypertant/padauk)
 - [Pyidaungsu](https://www.npmjs.com/package/@hypertant/pyidaungsu)
@@ -35,7 +38,7 @@ Every font listed on the website is expected to have a published npm package.
 ## License
 
 Repository code uses the MIT license. Font files keep their upstream licenses
-(SIL Open Font License 1.1 or LGPL 2.1 or later); see each font directory for
-its license file.
+(SIL Open Font License 1.1, LGPL 2.1 or later, or Apache License 2.0); see each
+font directory for its license file.
 
 Built by [Sithu Khant](https://github.com/sithu-khant) at [Hypertant](https://hypertant.com).

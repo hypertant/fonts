@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import type { Font } from "#/lib/fonts";
+import { fontStyleLabel } from "#/lib/fonts";
 
 const PACKAGE_MANAGERS = [
   { id: "npm", label: "npm", command: "npm install" },
@@ -279,12 +280,7 @@ export function FontDetailsDialog({
             <Section title="Font details">
               <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-xs sm:grid-cols-3">
                 {[
-                  [
-                    "Category",
-                    font.category === "sans-serif"
-                      ? "Sans serif"
-                      : font.category
-                  ],
+                  ["Style", fontStyleLabel(font.category)],
                   ["Styles", font.styles.map(titleCase).join(", ")],
                   ["Weights", font.weight.join(", ")],
                   ["Type", font.variable ? "Variable" : "Static"],

@@ -60,6 +60,30 @@ import sm08antivirusMetadata from "@hypertant/sm08antivirus/metadata.json";
 import sm09beezeeMetadata from "@hypertant/sm09beezee/metadata.json";
 import yunghkioMetadata from "@hypertant/yunghkio/metadata.json";
 
+export const FONT_STYLE_ORDER = [
+  "sans-serif",
+  "serif",
+  "display",
+  "handwritten",
+  "rounded",
+  "square",
+  "monospace"
+] as const;
+
+export const FONT_STYLE_LABELS: Record<string, string> = {
+  "sans-serif": "Sans-serif",
+  serif: "Serif",
+  display: "Display",
+  handwritten: "Handwritten",
+  rounded: "Rounded",
+  square: "Square",
+  monospace: "Monospace"
+};
+
+export function fontStyleLabel(category: string) {
+  return FONT_STYLE_LABELS[category] ?? category;
+}
+
 export interface FontLicense {
   name: string;
   url: string;

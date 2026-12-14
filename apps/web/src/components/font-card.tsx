@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { FontDetailsDialog } from "#/components/font-details-dialog";
 import type { Font } from "#/lib/fonts";
+import { fontStyleLabel } from "#/lib/fonts";
 
 interface FontCardProps {
   font: Font;
@@ -138,7 +139,7 @@ export function FontCard({
                 </button>
               </Card.Title>
               <Card.Description>
-                {font.package} · {font.category}
+                {font.package} · {fontStyleLabel(font.category)}
               </Card.Description>
             </div>
 

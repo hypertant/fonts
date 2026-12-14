@@ -1,4 +1,11 @@
-import { Input, Label, Pagination, Slider } from "@heroui/react";
+import {
+  Input,
+  Label,
+  Pagination,
+  Slider,
+  ToggleButton,
+  ToggleButtonGroup
+} from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
@@ -6,15 +13,33 @@ import { FontCard } from "#/components/font-card";
 import { SiteHeader } from "#/components/site-header";
 import { COMPANY } from "#/lib/config";
 import { readRequestFavorites, useFavorites } from "#/lib/favorites";
-import { FONTS } from "#/lib/fonts";
+import { FONT_STYLE_ORDER, FONTS, fontStyleLabel } from "#/lib/fonts";
 
 export const DEFAULT_PREVIEW =
   "သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။";
 
 const PAGE_SIZE = 15;
 
+const STYLE_OPTIONS = Array.from(
+  new Set(FONTS.map((font) => font.category))
+).sort((a, b) => {
+  const aIndex = FONT_STYLE_ORDER.indexOf(
+    a as (typeof FONT_STYLE_ORDER)[number]
+  );
+  const bIndex = FONT_STYLE_ORDER.indexOf(
+    b as (typeof FONT_STYLE_ORDER)[number]
+  );
+  const aRank = aIndex === -1 ? FONT_STYLE_ORDER.length : aIndex;
+  const bRank = bIndex === -1 ? FONT_STYLE_ORDER.length : bIndex;
+
+  return aRank - bRank || a.localeCompare(b);
+});
+
+const STYLE_VALUES = new Set(STYLE_OPTIONS);
+
 interface HomeSearch {
   page?: number;
+  style?: string;
 }
 
 function parsePage(value: unknown) {
@@ -25,8 +50,21 @@ function parsePage(value: unknown) {
     : undefined;
 }
 
+function parseStyle(value: unknown) {
+  return typeof value === "string" && STYLE_VALUES.has(value)
+    ? value
+    : undefined;
+}
+
 function pageSearch(search: HomeSearch, page: number): HomeSearch {
   return { ...search, page: page > 1 ? page : undefined };
+}
+
+function styleSearch(
+  search: HomeSearch,
+  style: string | undefined
+): HomeSearch {
+  return { ...search, style, page: undefined };
 }
 
 function getPageItems(page: number, totalPages: number) {
@@ -59,8 +97,12 @@ function getPageItems(page: number, totalPages: number) {
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): HomeSearch => {
     const page = parsePage(search.page);
+    const style = parseStyle(search.style);
 
-    return page === undefined ? {} : { page };
+    return {
+      ...(style === undefined ? {} : { style }),
+      ...(page === undefined ? {} : { page })
+    };
   },
   loader: () => ({ favorites: readRequestFavorites() }),
   component: Home
@@ -68,8 +110,9 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { favorites: initialFavorites } = Route.useLoaderData();
-  const { page: searchPage } = Route.useSearch();
+  const { page: searchPage, style: searchStyle } = Route.useSearch();
   const page = parsePage(searchPage) ?? 1;
+  const activeStyle = parseStyle(searchStyle);
   const navigate = Route.useNavigate();
   const [preview, setPreview] = useState(DEFAULT_PREVIEW);
   const [fontSize, setFontSize] = useState(16);
@@ -79,9 +122,12 @@ function Home() {
   const listRef = useRef<HTMLElement>(null);
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
   const query = search.trim().toLowerCase();
-  const matchingFonts = query
-    ? FONTS.filter((font) => font.name.toLowerCase().includes(query))
-    : FONTS;
+  const matchingFonts = FONTS.filter((font) => {
+    const matchesQuery = !query || font.name.toLowerCase().includes(query);
+    const matchesStyle = !activeStyle || font.category === activeStyle;
+
+    return matchesQuery && matchesStyle;
+  });
   const visibleFavorites = favorites.flatMap((id) => {
     const font = matchingFonts.find((candidate) => candidate.id === id);
 
@@ -120,6 +166,19 @@ function Home() {
     lastPage.current = currentPage;
     listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [currentPage]);
+
+  function selectStyle(next: string) {
+    const style = next === "all" ? undefined : next;
+
+    if (style === activeStyle) {
+      return;
+    }
+
+    void navigate({
+      search: (prev) => styleSearch(prev, style),
+      replace: true
+    });
+  }
 
   function goToPage(next: number) {
     const target = Math.min(Math.max(next, 1), totalPages);
@@ -227,6 +286,39 @@ function Home() {
             }
           }}
         />
+
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-medium">Style</span>
+          <ToggleButtonGroup
+            aria-label="Filter fonts by style"
+            className="flex flex-wrap gap-1.5"
+            disallowEmptySelection
+            isDetached
+            selectedKeys={new Set([activeStyle ?? "all"])}
+            selectionMode="single"
+            size="sm"
+            onSelectionChange={(keys) => {
+              const [next] = keys;
+
+              if (next !== undefined) {
+                selectStyle(String(next));
+              }
+            }}
+          >
+            <ToggleButton className="h-8 rounded-full px-3 text-xs" id="all">
+              All
+            </ToggleButton>
+            {STYLE_OPTIONS.map((style) => (
+              <ToggleButton
+                className="h-8 rounded-full px-3 text-xs"
+                id={style}
+                key={style}
+              >
+                {fontStyleLabel(style)}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+        </div>
       </section>
 
       {visibleFavorites.length > 0 && (
@@ -316,7 +408,9 @@ function Home() {
       )}
 
       {matchingFonts.length === 0 && (
-        <p className="text-sm text-muted">No fonts match “{search.trim()}”.</p>
+        <p className="text-sm text-muted">
+          No fonts match {query ? `“${search.trim()}”` : "the current filters"}.
+        </p>
       )}
 
       <footer className="border-t border-border/70 pt-6 text-xs text-muted">

@@ -4,11 +4,11 @@ import { IconInfoCircle } from "@tabler/icons-react";
 const INSPIRATIONS = [
   {
     name: "Placeholder inspiration",
-    url: "https://example.com",
+    url: "https://example.com"
   },
   {
     name: "Another placeholder",
-    url: "https://example.com",
+    url: "https://example.com"
   }
 ] as const;
 
@@ -39,8 +39,10 @@ export function AboutDialog() {
             </Modal.Header>
 
             <Modal.Body className="flex flex-col gap-6">
-              Hello
+              <div style={{ fontFamily: '"Pyidaungsu", sans-serif' }}>
 
+              ကျွန်တော်တို့ Hypertant ကနေပြီး ဒီ website ကို develop လုပ်ရတဲ့ ရည်ရွယ်ချက်ကတော့
+              </div>
               <section className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                   <h3 className="text-sm font-semibold">Inspirations</h3>
@@ -48,15 +50,15 @@ export function AboutDialog() {
 
                 <ul className="flex flex-col gap-2">
                   {INSPIRATIONS.map((inspiration) => (
-                      <Link
-                        className="text-sm font-medium text-accent hover:underline"
-                        href={inspiration.url}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        {inspiration.name}
-                        <Link.Icon />
-                      </Link>
+                    <Link
+                      className="text-sm font-medium text-accent hover:underline"
+                      href={inspiration.url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {inspiration.name}
+                      <Link.Icon />
+                    </Link>
                   ))}
                 </ul>
               </section>

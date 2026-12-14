@@ -18,7 +18,8 @@
       "!build",
       "!.output",
       "!.wrangler",
-      "!**/routeTree.gen.ts"
+      "!**/routeTree.gen.ts",
+      "!**/**.svg"
     ]
   },
   "formatter": {

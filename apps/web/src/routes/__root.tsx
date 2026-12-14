@@ -37,11 +37,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script>
-          {
-            themeInitScript
-          }
-        </script>
+        <script>{themeInitScript}</script>
         <HeadContent />
       </head>
       <body

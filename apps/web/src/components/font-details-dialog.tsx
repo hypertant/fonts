@@ -5,6 +5,63 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Font } from "#/lib/fonts";
 
+const PACKAGE_MANAGERS = [
+  { id: "npm", label: "npm", command: "npm install" },
+  { id: "pnpm", label: "pnpm", command: "pnpm add" },
+  { id: "yarn", label: "yarn", command: "yarn add" },
+  { id: "bun", label: "bun", command: "bun add" }
+] as const;
+
+const PACKAGE_MANAGER_STORAGE_KEY = "font-package-manager";
+
+type PackageManager = (typeof PACKAGE_MANAGERS)[number]["id"];
+
+function readStoredPackageManager(): PackageManager {
+  if (typeof window === "undefined") {
+    return "npm";
+  }
+
+  try {
+    const stored = window.localStorage.getItem(PACKAGE_MANAGER_STORAGE_KEY);
+
+    return (
+      PACKAGE_MANAGERS.find((manager) => manager.id === stored)?.id ?? "npm"
+    );
+  } catch {
+    return "npm";
+  }
+}
+
+function usePackageManager() {
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
+
+  useEffect(() => {
+    setPackageManager(readStoredPackageManager());
+  }, []);
+
+  function selectPackageManager(id: string) {
+    const next =
+      PACKAGE_MANAGERS.find((manager) => manager.id === id)?.id ?? "npm";
+
+    setPackageManager(next);
+
+    try {
+      window.localStorage.setItem(PACKAGE_MANAGER_STORAGE_KEY, next);
+    } catch {
+      // Storage can be unavailable, the selection still applies for this session.
+    }
+  }
+
+  return { packageManager, selectPackageManager };
+}
+
+function installCommand(packageManager: PackageManager) {
+  return (
+    PACKAGE_MANAGERS.find((manager) => manager.id === packageManager)
+      ?.command ?? "npm install"
+  );
+}
+
 function familyStack(font: Font) {
   return `"${font.name}", "Myanmar Text", sans-serif`;
 }
@@ -68,12 +125,12 @@ function importsFor(font: Font) {
     })),
     ...(font.numbers
       ? [
-        {
-          name: `${font.package}/${font.numbers.stylesheet}`,
-          family: font.numbers.family,
-          weights: "400"
-        }
-      ]
+          {
+            name: `${font.package}/${font.numbers.stylesheet}`,
+            family: font.numbers.family,
+            weights: "400"
+          }
+        ]
       : [])
   ];
 }
@@ -147,6 +204,8 @@ export function FontDetailsDialog({
   isOpen,
   onOpenChange
 }: FontDetailsDialogProps) {
+  const { packageManager, selectPackageManager } = usePackageManager();
+
   return (
     <Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal.Container>
@@ -174,8 +233,24 @@ export function FontDetailsDialog({
 
           <Modal.Body className="flex flex-col gap-6">
             <Section title="Install">
+              <Tabs
+                selectedKey={packageManager}
+                variant="secondary"
+                onSelectionChange={(key) => selectPackageManager(String(key))}
+              >
+                <Tabs.ListContainer>
+                  <Tabs.List aria-label="Package manager">
+                    {PACKAGE_MANAGERS.map((manager) => (
+                      <Tabs.Tab id={manager.id} key={manager.id}>
+                        {manager.label}
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+                    ))}
+                  </Tabs.List>
+                </Tabs.ListContainer>
+              </Tabs>
               <CodeBlock
-                code={`npm install ${font.package}`}
+                code={`${installCommand(packageManager)} ${font.package}`}
                 filename="Terminal"
               />
             </Section>

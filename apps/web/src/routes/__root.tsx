@@ -4,7 +4,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { ErrorComponent } from "#/components/error";
 import { NotFoundComponent } from "#/components/not-found";
 import { CLOUDFLARE_ANALYTICS_TOKEN } from "#/lib/config";
-import { seo } from "#/lib/seo";
+import { canonicalLink, seo } from "#/lib/seo";
 import { themeInitScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
 
@@ -19,9 +19,9 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1"
       },
       ...seo({
-        title: "Myanmar Fonts",
+        title: "Myanmar Fonts - Hypertant Fonts",
         description:
-          "Standardized Myanmar fonts, each available as a small npm package with simple CSS imports."
+          "Preview standardized Myanmar Unicode fonts, packaged for the web with simple CSS imports and small npm modules."
       })
     ],
     links: [
@@ -29,19 +29,20 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: appCss
       },
-      { rel: "icon", href: "/favicon.ico" }
+      { rel: "icon", href: "/favicon.ico" },
+      canonicalLink()
     ],
     scripts:
       CLOUDFLARE_ANALYTICS_TOKEN && import.meta.env.PROD
         ? [
-          {
-            type: "module",
-            src: "https://static.cloudflareinsights.com/beacon.min.js",
-            "data-cf-beacon": JSON.stringify({
-              token: CLOUDFLARE_ANALYTICS_TOKEN
-            })
-          }
-        ]
+            {
+              type: "module",
+              src: "https://static.cloudflareinsights.com/beacon.min.js",
+              "data-cf-beacon": JSON.stringify({
+                token: CLOUDFLARE_ANALYTICS_TOKEN
+              })
+            }
+          ]
         : []
   }),
   shellComponent: RootDocument,
@@ -53,6 +54,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="theme-color" content="#f5f5f5" />
         <script>{themeInitScript}</script>
         <HeadContent />
       </head>

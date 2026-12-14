@@ -135,16 +135,33 @@ function Home() {
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 py-8 sm:px-8 sm:py-10">
       <SiteHeader />
 
-      <section className="flex flex-col gap-4">
+      <section className="flex flex-col gap-3">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Myanmar Fonts
+        </h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          A set of standardized Myanmar Unicode fonts, packaged for the web with
+          CSS and npm.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="preview-heading"
+        className="flex flex-col gap-4"
+      >
         <div className="flex flex-col gap-2">
-          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          <h2
+            className="text-xl font-semibold tracking-tight sm:text-2xl"
+            id="preview-heading"
+          >
             Preview
-          </h1>
+          </h2>
         </div>
 
         <Input
           aria-label="Font preview text"
           fullWidth
+          lang="my"
           value={preview}
           onChange={(event) => setPreview(event.target.value)}
         />
@@ -304,8 +321,8 @@ function Home() {
 
       <footer className="border-t border-border/70 pt-6 text-xs text-muted">
         <p>
-          Repository code uses the MIT license. Font files use the SIL Open Font
-          License 1.1.
+          Repository code uses the MIT license. Font files keep their licenses.
+          See each font&apos;s details and license file.
         </p>
         <p className="mt-2">
           Built by{" "}

@@ -30,8 +30,14 @@ pnpm font publish @hypertant/pyidaungsu
 `--filter` (or the `pnpm font publish` shortcut). The npm version lives in the
 font's `package.json`.
 
+The website hides npm install and CDN instructions until a font is marked as
+published. Set `published: true` for the matching entry in
+`apps/web/src/lib/fonts.ts` after the package is on npm.
+
 ## License
 
-Repository code uses the MIT license. Font files use the SIL Open Font License 1.1.
+Repository code uses the MIT license. Font files keep their upstream licenses
+(SIL Open Font License 1.1 or LGPL 2.1 or later); see each font directory for
+its license file.
 
 Built by [Sithu Khant](https://github.com/sithu-khant) at [Hypertant](https://hypertant.com).

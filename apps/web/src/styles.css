@@ -31,7 +31,7 @@
   --field-placeholder: oklch(55.17% 0 268.55);
   --focus: oklch(34.52% 0.2292 268.55);
   --foreground: oklch(21.03% 0 268.55);
-  --muted: oklch(55.17% 0 268.55);
+  --muted: oklch(52.00% 0 268.55);
   --overlay: oklch(100.00% 0 268.55);
   --overlay-foreground: oklch(21.03% 0 268.55);
   --scrollbar: oklch(87.10% 0 268.55);
@@ -63,8 +63,8 @@
 [data-theme="dark"] {
   color-scheme: dark;
   /* Theme Colors (Dark Mode) */
-  --accent: oklch(34.52% 0.2292 268.55);
-  --accent-foreground: oklch(99.11% 0 0);
+  --accent: oklch(72.00% 0.15 268.55);
+  --accent-foreground: oklch(15.00% 0.02 268.55);
   --background: oklch(12.00% 0 268.55);
   --border: oklch(28.00% 0 268.55);
   --danger: oklch(59.40% 0.1967 26.4);
@@ -75,7 +75,7 @@
   --field-border: transparent;
   --field-foreground: oklch(99.11% 0 268.55);
   --field-placeholder: oklch(70.50% 0 268.55);
-  --focus: oklch(34.52% 0.2292 268.55);
+  --focus: oklch(72.00% 0.15 268.55);
   --foreground: oklch(99.11% 0 268.55);
   --muted: oklch(70.50% 0 268.55);
   --overlay: oklch(21.03% 0 268.55);

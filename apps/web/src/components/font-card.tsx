@@ -62,14 +62,29 @@ export function FontCard({
   const [weight, setWeight] = useState(initialWeight);
   const [renderedWeight, setRenderedWeight] = useState(initialWeight);
   const [isItalic, setIsItalic] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const requestedWeight = useRef(initialWeight);
   const details = useOverlayState();
 
   useEffect(() => {
-    for (const option of font.weight) {
-      void loadWeight(font.name, option, preview);
+    let active = true;
+
+    if (isWeightLoaded(font.name, renderedWeight, preview)) {
+      setIsReady(true);
+      return;
     }
-  }, [font.name, font.weight, preview]);
+
+    setIsReady(false);
+    void loadWeight(font.name, renderedWeight, preview).then(() => {
+      if (active) {
+        setIsReady(true);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [font.name, renderedWeight, preview]);
 
   function handleCardClick(event: MouseEvent<HTMLDivElement>) {
     if (window.getSelection()?.toString()) {
@@ -115,17 +130,26 @@ export function FontCard({
                 <button
                   aria-label={`View ${font.name} details`}
                   className="cursor-pointer text-left hover:underline"
-                  style={{ fontFamily: fontStack(font.name) }}
+                  style={{ fontFamily: fontStack(font.name), fontWeight: 400 }}
                   type="button"
                   onClick={details.open}
                 >
                   {font.name}
                 </button>
               </Card.Title>
-              <Card.Description>{font.package}</Card.Description>
+              <Card.Description className="flex flex-wrap items-center gap-2">
+                <span>
+                  {font.package} · {font.category}
+                </span>
+                {font.published ? null : (
+                  <span className="rounded-full bg-default px-2 py-0.5 text-[10px] font-medium text-muted">
+                    coming soon
+                  </span>
+                )}
+              </Card.Description>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <ToggleButtonGroup
                 aria-label={`${font.name} weight`}
                 className="gap-1"
@@ -144,7 +168,7 @@ export function FontCard({
               >
                 {font.weight.map((option) => (
                   <ToggleButton
-                    className="h-6 rounded-2xl px-2.5 text-xs"
+                    className="h-8 rounded-2xl px-2 text-xs"
                     id={String(option)}
                     key={option}
                     style={{ fontWeight: option }}
@@ -156,7 +180,7 @@ export function FontCard({
 
               <ToggleButton
                 aria-label={`${font.name} italic`}
-                className="h-6 rounded-2xl px-2.5 text-xs"
+                className="h-8 rounded-2xl px-2 text-xs"
                 isSelected={isItalic}
                 onChange={setIsItalic}
               >
@@ -170,7 +194,7 @@ export function FontCard({
                     : `Add ${font.name} to favorites`
                 }
                 aria-pressed={isFavorite}
-                className="h-6 cursor-pointer hover:opacity-70"
+                className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-default/60 before:absolute before:-inset-1.5 before:content-['']"
                 type="button"
                 onClick={onToggleFavorite}
               >
@@ -190,13 +214,15 @@ export function FontCard({
 
         <Card.Content>
           <p
-            className="whitespace-pre-wrap"
+            className="whitespace-pre-wrap transition-opacity duration-150"
+            lang="my"
             style={{
               fontFamily: fontStack(font.name),
               fontSize: `${fontSize}px`,
               fontStyle: isItalic ? "italic" : "normal",
               fontWeight: renderedWeight,
-              lineHeight
+              lineHeight,
+              opacity: isReady ? 1 : 0
             }}
           >
             {preview}

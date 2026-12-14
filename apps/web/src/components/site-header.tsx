@@ -1,11 +1,23 @@
 import { Button, buttonVariants, Link, useTheme } from "@heroui/react";
 import { IconBrandGithub, IconMoon, IconSun } from "@tabler/icons-react";
+import { useEffect } from "react";
 
 import { AboutDialog } from "#/components/about-dialog";
 import { COMPANY } from "#/lib/config";
 
 export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        resolvedTheme === "dark" ? "#060606" : "#f5f5f5"
+      );
+    }
+  }, [resolvedTheme]);
 
   return (
     <header className="flex items-center justify-between gap-4">

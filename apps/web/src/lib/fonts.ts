@@ -1,3 +1,8 @@
+import aka01Metadata from "@hypertant/aka01/metadata.json";
+import myanmar3Metadata from "@hypertant/myanmar3/metadata.json";
+import padaukMetadata from "@hypertant/padauk/metadata.json";
+import pyidaungsuMetadata from "@hypertant/pyidaungsu/metadata.json";
+
 export interface FontLicense {
   name: string;
   url: string;
@@ -15,73 +20,107 @@ export interface Font {
   name: string;
   package: string;
   version: string;
+  fontVersion: string;
+  lastModified: string;
+  category: string;
+  source: string;
+  styles: string[];
+  variable: boolean;
+  published: boolean;
   url: string;
   weight: number[];
   license: FontLicense;
   numbers?: FontNumbers;
 }
 
+interface FontMetadata {
+  id: string;
+  family: string;
+  weights: number[];
+  styles: string[];
+  variable: boolean;
+  category: string;
+  version: string;
+  lastModified: string;
+  source: string;
+  license: {
+    type: string;
+    url: string;
+    attribution: string;
+  };
+}
+
+function licenseName(type: string) {
+  return type === "LGPL-2.1-or-later"
+    ? "GNU Lesser General Public License 2.1 or later"
+    : "SIL Open Font License 1.1";
+}
+
+function licenseFrom(metadata: FontMetadata, file: string): FontLicense {
+  const sourceNote =
+    metadata.license.type === "LGPL-2.1-or-later"
+      ? " The original TTF is available in the source repository to satisfy the LGPL source requirement."
+      : "";
+
+  return {
+    name: licenseName(metadata.license.type),
+    url: metadata.license.url,
+    file,
+    attribution: `${metadata.license.attribution}${sourceNote}`
+  };
+}
+
+function fontFrom(
+  metadata: FontMetadata,
+  options: {
+    licenseFile: string;
+    packageVersion: string;
+    numbers?: FontNumbers;
+    published?: boolean;
+  }
+): Font {
+  return {
+    id: metadata.id,
+    name: metadata.family,
+    package: `@hypertant/${metadata.id}`,
+    version: options.packageVersion,
+    fontVersion: metadata.version,
+    lastModified: metadata.lastModified,
+    category: metadata.category,
+    source: metadata.source,
+    styles: metadata.styles,
+    variable: metadata.variable,
+    published: options.published ?? false,
+    url: `https://www.npmjs.com/package/@hypertant/${metadata.id}`,
+    weight: metadata.weights,
+    license: licenseFrom(metadata, options.licenseFile),
+    numbers: options.numbers
+  };
+}
+
 export const FONTS: Font[] = [
-  {
-    id: "aka01",
-    name: "Aka01",
-    package: "@hypertant/aka01",
-    version: "0.1.0",
-    url: "https://npmx.dev/@hypertant/aka01",
-    weight: [400, 500, 700],
-    license: {
-      name: "SIL Open Font License 1.1",
-      url: "https://openfontlicense.org",
-      file: "OFL.txt",
-      attribution: "Aka01 is copyright (c) 2022–2025 by Moezed."
-    }
-  },
-  {
-    id: "myanmar3",
-    name: "Myanmar3",
-    package: "@hypertant/myanmar3",
-    version: "0.1.0",
-    url: "https://npmx.dev/@hypertant/myanmar3",
-    weight: [400],
-    license: {
-      name: "GNU Lesser General Public License 2.1 or later",
-      url: "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
-      file: "LGPL.txt",
-      attribution:
-        "Myanmar3 is copyright (c) 2005 by Myanmar NLP. The original TTF is available in the source repository to satisfy the LGPL source requirement."
-    }
-  },
-  {
-    id: "padauk",
-    name: "Padauk",
-    package: "@hypertant/padauk",
-    version: "0.1.0",
-    url: "https://npmx.dev/@hypertant/padauk",
-    weight: [400, 500, 600, 700, 800],
-    license: {
-      name: "SIL Open Font License 1.1",
-      url: "https://openfontlicense.org",
-      file: "OFL.txt",
-      attribution: "Padauk is copyright (c) 2001–2025 by SIL Global."
-    }
-  },
-  {
-    id: "pyidaungsu",
-    name: "Pyidaungsu",
-    package: "@hypertant/pyidaungsu",
-    version: "0.1.0",
-    url: "https://npmx.dev/@hypertant/pyidaungsu",
-    weight: [400, 700],
-    license: {
-      name: "SIL Open Font License 1.1",
-      url: "https://openfontlicense.org",
-      file: "OFL.txt",
-      attribution:
-        "Pyidaungsu is copyright (c) 2014 and 2016 by MCF (Myanmar Computer Federation)."
-    },
+  fontFrom(aka01Metadata, {
+    licenseFile: "OFL.txt",
+    packageVersion: "0.1.0",
+    published: true
+  }),
+  fontFrom(myanmar3Metadata, {
+    licenseFile: "LGPL.txt",
+    packageVersion: "0.1.0",
+    published: true
+  }),
+  fontFrom(padaukMetadata, {
+    licenseFile: "OFL.txt",
+    packageVersion: "0.1.0",
+    published: true
+  }),
+  fontFrom(pyidaungsuMetadata, {
+    licenseFile: "OFL.txt",
+    packageVersion: "0.1.0",
+    published: true,
     numbers: {
       family: "Pyidaungsu Numbers",
       stylesheet: "numbers.css"
     }
-  }
+  })
 ];

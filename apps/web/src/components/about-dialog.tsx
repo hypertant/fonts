@@ -3,12 +3,16 @@ import { IconInfoCircle } from "@tabler/icons-react";
 
 const INSPIRATIONS = [
   {
-    name: "Placeholder inspiration",
-    url: "https://example.com"
+    name: "Google Fonts",
+    url: "https://fonts.google.com"
   },
   {
-    name: "Another placeholder",
-    url: "https://example.com"
+    name: "Saturngod Fonts",
+    url: "https://font.saturngod.net"
+  },
+  {
+    name: "Myanmar Font Hub",
+    url: "https://mmfontshub.app"
   }
 ] as const;
 
@@ -40,8 +44,7 @@ export function AboutDialog() {
 
             <Modal.Body className="flex flex-col gap-6">
               <div style={{ fontFamily: '"Pyidaungsu", sans-serif' }}>
-
-              ကျွန်တော်တို့ Hypertant ကနေပြီး ဒီ website ကို develop လုပ်ရတဲ့ ရည်ရွယ်ချက်ကတော့
+                ကျွန်တော်တို့ Hypertant ကနေပြီး ဒီ website ကို develop လုပ်ရတဲ့ ရည်ရွယ်ချက်ကတော့
               </div>
               <section className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
@@ -51,6 +54,7 @@ export function AboutDialog() {
                 <ul className="flex flex-col gap-2">
                   {INSPIRATIONS.map((inspiration) => (
                     <Link
+                      key={inspiration.name}
                       className="text-sm font-medium text-accent hover:underline"
                       href={inspiration.url}
                       rel="noreferrer"

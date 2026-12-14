@@ -19,7 +19,7 @@
       "!.output",
       "!.wrangler",
       "!**/routeTree.gen.ts",
-      "!**/**.svg"
+      "!**/*.svg"
     ]
   },
   "formatter": {

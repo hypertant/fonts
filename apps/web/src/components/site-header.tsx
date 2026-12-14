@@ -2,6 +2,7 @@ import { Button, buttonVariants, Link, useTheme } from "@heroui/react";
 import { IconBrandGithub, IconMoon, IconSun } from "@tabler/icons-react";
 
 import { AboutDialog } from "#/components/about-dialog";
+import { HowToDialog } from "#/components/how-to-dialog";
 import { COMPANY } from "#/lib/config";
 
 export function SiteHeader() {
@@ -15,6 +16,7 @@ export function SiteHeader() {
       </a>
 
       <div className="flex items-center gap-2">
+        <HowToDialog />
         <AboutDialog />
 
         <Link

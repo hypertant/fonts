@@ -61,7 +61,8 @@ export async function resolveFontDir(root, target) {
 export function licenseFileName(type = "") {
   if (/LGPL/i.test(type)) return "LGPL.txt";
   if (/Apache/i.test(type)) return "Apache-2.0.txt";
-  return "OFL.txt";
+  if (/OFL/i.test(type)) return "OFL.txt";
+  return "FONT-LICENSE.txt";
 }
 
 export async function readFontConfig(dir) {
@@ -95,11 +96,19 @@ export async function readFontConfig(dir) {
     }
 
     const variant = font.variant ?? null;
-    const file = [metadata.id, variant, font.weight, "normal"]
+    const style = font.style ?? "normal";
+    if (style !== "normal" && style !== "italic") {
+      throw new Error(
+        `${root}: ${font.source} has unsupported style "${style}"`
+      );
+    }
+    const file = [metadata.id, variant, font.weight, style]
       .filter(Boolean)
       .join("-")
       .concat(".woff2");
-    const stylesheet = variant ?? String(font.weight);
+    const stylesheet =
+      variant ??
+      (style === "normal" ? String(font.weight) : `${font.weight}-${style}`);
 
     if (seenFiles.has(file)) {
       throw new Error(`${root}: duplicate output file ${file}`);
@@ -115,6 +124,7 @@ export async function readFontConfig(dir) {
       file,
       family: font.family ?? metadata.family,
       weight: font.weight,
+      style,
       variant,
       stylesheet,
       inIndex: font.inIndex !== false

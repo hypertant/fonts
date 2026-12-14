@@ -1,0 +1,24 @@
+{
+  "id": "namkhoneunicode",
+  "directory": "NamKhoneUnicode",
+  "family": "NamKhone Unicode",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Custom",
+    "url": "http://www.namkhone.com",
+    "attribution": "Copyright (c) 2014 by PJaiLon www.namkhone.com. All rights reserved."
+  },
+  "source": "PJaiLon www.namkhone.com",
+  "keywords": ["pjailon www.namkhone.com", "pjailon"],
+  "fonts": [
+    {
+      "source": "NamKhoneUnicode.ttf",
+      "weight": 400
+    }
+  ]
+}

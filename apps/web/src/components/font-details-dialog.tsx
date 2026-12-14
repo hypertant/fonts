@@ -337,9 +337,9 @@ export function FontDetailsDialog({
 
             <Section title="Italic">
               <p className="text-xs text-muted">
-                {font.name} has no italic face, so the browser synthesizes it.
-                Add <code className="font-mono">font-style: italic;</code> where
-                needed.
+                {font.styles.includes("italic")
+                  ? `${font.name} includes an italic face. Use it with font-style: italic.`
+                  : `${font.name} has no italic face, so the browser synthesizes it. Add font-style: italic; where needed.`}
               </p>
               <CodeBlock code={italicExample(font)} filename="styles.css" />
             </Section>

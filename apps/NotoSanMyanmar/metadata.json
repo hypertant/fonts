@@ -1,0 +1,24 @@
+{
+  "id": "notosanmyanmar",
+  "directory": "NotoSanMyanmar",
+  "family": "NotoSanMyanmar",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.050",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "Copyright 2013 Google Inc. All Rights Reserved."
+  },
+  "source": "Monotype Imaging Inc.",
+  "keywords": ["monotype imaging inc.", "monotype design team"],
+  "fonts": [
+    {
+      "source": "NotoSanMyanmar.ttf",
+      "weight": 400
+    }
+  ]
+}

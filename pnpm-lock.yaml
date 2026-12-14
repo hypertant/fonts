@@ -203,6 +203,198 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
+  apps/Aka011:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka02:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka03:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka05:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka06:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka08:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka09:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Aka10:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/CherryUnicode:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Kamjing:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceCTL:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceDaung:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceDaungRound:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceLakwel:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceSpringRev:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceStadium:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceTawWin:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceUniHand:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceUniRound:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceUniSerif:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceUniType:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MasterpieceYayChanZin:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Mon3:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyMyanmarUniversal:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
   apps/Myanmar3:
     devDependencies:
       '@hypertant/font-tools':
@@ -212,6 +404,14 @@ importers:
     publishDirectory: dist
 
   apps/MyanmarAngoun:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarBlack:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*
@@ -235,6 +435,262 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
+  apps/MyanmarHeadOne:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarKhyay:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarKuttar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarNayone:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarNjaun:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarPauklay:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarPhetsot:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarPhiksel:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarPhikselSmooth:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarPonenyet:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarSabae:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarSagar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarSanpya:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarSansPro:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarSquare:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarTagu:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarThuriya:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarWaso:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarYinmar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NKSSmart2:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NKSSmart3:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NKSSmart4:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NamKhoneUnicode:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NotoSanMyanmar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NotoSansMyanmar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NotoSansMyanmarUI:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NotoSerifMyanmar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/NotoZawDecode:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/OneTypeChiangMai:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/OneTypeMMDot:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/OpenDyslexic:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/OursUnicode:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
   apps/Padauk:
     devDependencies:
       '@hypertant/font-tools':
@@ -243,7 +699,119 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
+  apps/PadaukBook:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
   apps/Pyidaungsu:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM01WaTokeLay:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM02KanBaung:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM03KaWai:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM04Moon:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM06LaikPyar:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM06LaikPyarStraight:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM07Virus:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM08AntiVirus:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/SM09BeeZee:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/ThitSarShweSi:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Yangon:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/YoeYarOne:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/Yunghkio:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*
@@ -265,24 +833,237 @@ importers:
       '@hypertant/aka01':
         specifier: workspace:*
         version: link:../Aka01
+      '@hypertant/aka011':
+        specifier: workspace:*
+        version: link:../Aka011
+      '@hypertant/aka02':
+        specifier: workspace:*
+        version: link:../Aka02
+      '@hypertant/aka03':
+        specifier: workspace:*
+        version: link:../Aka03
+      '@hypertant/aka05':
+        specifier: workspace:*
+        version: link:../Aka05
+      '@hypertant/aka06':
+        specifier: workspace:*
+        version: link:../Aka06
+      '@hypertant/aka08':
+        specifier: workspace:*
+        version: link:../Aka08
+      '@hypertant/aka09':
+        specifier: workspace:*
+        version: link:../Aka09
+      '@hypertant/aka10':
+        specifier: workspace:*
+        version: link:../Aka10
+      '@hypertant/cherryunicode':
+        specifier: workspace:*
+        version: link:../CherryUnicode
+      '@hypertant/kamjing':
+        specifier: workspace:*
+        version: link:../Kamjing
+      '@hypertant/masterpiecectl':
+        specifier: workspace:*
+        version: link:../MasterpieceCTL
+      '@hypertant/masterpiecedaung':
+        specifier: workspace:*
+        version: link:../MasterpieceDaung
+      '@hypertant/masterpiecedaunground':
+        specifier: workspace:*
+        version: link:../MasterpieceDaungRound
+      '@hypertant/masterpiecelakwel':
+        specifier: workspace:*
+        version: link:../MasterpieceLakwel
+      '@hypertant/masterpiecespringrev':
+        specifier: workspace:*
+        version: link:../MasterpieceSpringRev
+      '@hypertant/masterpiecestadium':
+        specifier: workspace:*
+        version: link:../MasterpieceStadium
+      '@hypertant/masterpiecetawwin':
+        specifier: workspace:*
+        version: link:../MasterpieceTawWin
+      '@hypertant/masterpieceunihand':
+        specifier: workspace:*
+        version: link:../MasterpieceUniHand
+      '@hypertant/masterpieceuniround':
+        specifier: workspace:*
+        version: link:../MasterpieceUniRound
+      '@hypertant/masterpieceuniserif':
+        specifier: workspace:*
+        version: link:../MasterpieceUniSerif
+      '@hypertant/masterpieceunitype':
+        specifier: workspace:*
+        version: link:../MasterpieceUniType
+      '@hypertant/masterpieceyaychanzin':
+        specifier: workspace:*
+        version: link:../MasterpieceYayChanZin
+      '@hypertant/mon3':
+        specifier: workspace:*
+        version: link:../Mon3
       '@hypertant/myanmar3':
         specifier: workspace:*
         version: link:../Myanmar3
       '@hypertant/myanmarangoun':
         specifier: workspace:*
         version: link:../MyanmarAngoun
+      '@hypertant/myanmarblack':
+        specifier: workspace:*
+        version: link:../MyanmarBlack
       '@hypertant/myanmarchatu':
         specifier: workspace:*
         version: link:../MyanmarChatu
       '@hypertant/myanmargantgaw':
         specifier: workspace:*
         version: link:../MyanmarGantgaw
+      '@hypertant/myanmarheadone':
+        specifier: workspace:*
+        version: link:../MyanmarHeadOne
+      '@hypertant/myanmarkhyay':
+        specifier: workspace:*
+        version: link:../MyanmarKhyay
+      '@hypertant/myanmarkuttar':
+        specifier: workspace:*
+        version: link:../MyanmarKuttar
+      '@hypertant/myanmarnayone':
+        specifier: workspace:*
+        version: link:../MyanmarNayone
+      '@hypertant/myanmarnjaun':
+        specifier: workspace:*
+        version: link:../MyanmarNjaun
+      '@hypertant/myanmarpauklay':
+        specifier: workspace:*
+        version: link:../MyanmarPauklay
+      '@hypertant/myanmarphetsot':
+        specifier: workspace:*
+        version: link:../MyanmarPhetsot
+      '@hypertant/myanmarphiksel':
+        specifier: workspace:*
+        version: link:../MyanmarPhiksel
+      '@hypertant/myanmarphikselsmooth':
+        specifier: workspace:*
+        version: link:../MyanmarPhikselSmooth
+      '@hypertant/myanmarponenyet':
+        specifier: workspace:*
+        version: link:../MyanmarPonenyet
+      '@hypertant/myanmarsabae':
+        specifier: workspace:*
+        version: link:../MyanmarSabae
+      '@hypertant/myanmarsagar':
+        specifier: workspace:*
+        version: link:../MyanmarSagar
+      '@hypertant/myanmarsanpya':
+        specifier: workspace:*
+        version: link:../MyanmarSanpya
+      '@hypertant/myanmarsanspro':
+        specifier: workspace:*
+        version: link:../MyanmarSansPro
+      '@hypertant/myanmarsquare':
+        specifier: workspace:*
+        version: link:../MyanmarSquare
+      '@hypertant/myanmartagu':
+        specifier: workspace:*
+        version: link:../MyanmarTagu
+      '@hypertant/myanmarthuriya':
+        specifier: workspace:*
+        version: link:../MyanmarThuriya
+      '@hypertant/myanmarwaso':
+        specifier: workspace:*
+        version: link:../MyanmarWaso
+      '@hypertant/myanmaryinmar':
+        specifier: workspace:*
+        version: link:../MyanmarYinmar
+      '@hypertant/mymyanmaruniversal':
+        specifier: workspace:*
+        version: link:../MyMyanmarUniversal
+      '@hypertant/namkhoneunicode':
+        specifier: workspace:*
+        version: link:../NamKhoneUnicode
+      '@hypertant/nkssmart2':
+        specifier: workspace:*
+        version: link:../NKSSmart2
+      '@hypertant/nkssmart3':
+        specifier: workspace:*
+        version: link:../NKSSmart3
+      '@hypertant/nkssmart4':
+        specifier: workspace:*
+        version: link:../NKSSmart4
+      '@hypertant/notosanmyanmar':
+        specifier: workspace:*
+        version: link:../NotoSanMyanmar
+      '@hypertant/notosansmyanmar':
+        specifier: workspace:*
+        version: link:../NotoSansMyanmar
+      '@hypertant/notosansmyanmarui':
+        specifier: workspace:*
+        version: link:../NotoSansMyanmarUI
+      '@hypertant/notoserifmyanmar':
+        specifier: workspace:*
+        version: link:../NotoSerifMyanmar
+      '@hypertant/notozawdecode':
+        specifier: workspace:*
+        version: link:../NotoZawDecode
+      '@hypertant/onetypechiangmai':
+        specifier: workspace:*
+        version: link:../OneTypeChiangMai
+      '@hypertant/onetypemmdot':
+        specifier: workspace:*
+        version: link:../OneTypeMMDot
+      '@hypertant/opendyslexic':
+        specifier: workspace:*
+        version: link:../OpenDyslexic
+      '@hypertant/oursunicode':
+        specifier: workspace:*
+        version: link:../OursUnicode
       '@hypertant/padauk':
         specifier: workspace:*
         version: link:../Padauk
+      '@hypertant/padaukbook':
+        specifier: workspace:*
+        version: link:../PadaukBook
       '@hypertant/pyidaungsu':
         specifier: workspace:*
         version: link:../Pyidaungsu
+      '@hypertant/sm01watokelay':
+        specifier: workspace:*
+        version: link:../SM01WaTokeLay
+      '@hypertant/sm02kanbaung':
+        specifier: workspace:*
+        version: link:../SM02KanBaung
+      '@hypertant/sm03kawai':
+        specifier: workspace:*
+        version: link:../SM03KaWai
+      '@hypertant/sm04moon':
+        specifier: workspace:*
+        version: link:../SM04Moon
+      '@hypertant/sm06laikypar':
+        specifier: workspace:*
+        version: link:../SM06LaikPyar
+      '@hypertant/sm06laikyparstraight':
+        specifier: workspace:*
+        version: link:../SM06LaikPyarStraight
+      '@hypertant/sm07virus':
+        specifier: workspace:*
+        version: link:../SM07Virus
+      '@hypertant/sm08antivirus':
+        specifier: workspace:*
+        version: link:../SM08AntiVirus
+      '@hypertant/sm09beezee':
+        specifier: workspace:*
+        version: link:../SM09BeeZee
+      '@hypertant/thitsarshwesi':
+        specifier: workspace:*
+        version: link:../ThitSarShweSi
+      '@hypertant/yangon':
+        specifier: workspace:*
+        version: link:../Yangon
+      '@hypertant/yoeyarone':
+        specifier: workspace:*
+        version: link:../YoeYarOne
+      '@hypertant/yunghkio':
+        specifier: workspace:*
+        version: link:../Yunghkio
       '@tabler/icons-react':
         specifier: ^3.57.0
         version: 3.57.0(react@19.3.1)

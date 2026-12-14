@@ -1,0 +1,24 @@
+{
+  "id": "aka02",
+  "directory": "Aka02",
+  "family": "Aka02",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.200",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Proprietary",
+    "url": "https://docs.microsoft.com/typography/about",
+    "attribution": "© 2022 Microsoft Corporation. All Rights Reserved."
+  },
+  "source": "Moezed (A Ka)",
+  "keywords": ["moezed (a ka)", "moezed"],
+  "fonts": [
+    {
+      "source": "Aka02-Regular.ttf",
+      "weight": 400
+    }
+  ]
+}

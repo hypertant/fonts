@@ -1,0 +1,24 @@
+{
+  "id": "cherryunicode",
+  "directory": "CherryUnicode",
+  "family": "Cherry Unicode",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.001",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Unknown",
+    "url": "https://font.saturngod.net/",
+    "attribution": "Copyright: saiaungmurng2014"
+  },
+  "source": "Sao Su Hkam",
+  "keywords": ["sao su hkam"],
+  "fonts": [
+    {
+      "source": "CherryUnicode.ttf",
+      "weight": 400
+    }
+  ]
+}

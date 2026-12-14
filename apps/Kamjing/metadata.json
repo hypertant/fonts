@@ -1,0 +1,24 @@
+{
+  "id": "kamjing",
+  "directory": "Kamjing",
+  "family": "Kamjing",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Custom",
+    "url": "https://font.saturngod.net/",
+    "attribution": "Typeface © (your company). 2014. All Rights Reserved"
+  },
+  "source": "Sakchai Kamjing",
+  "keywords": ["sakchai kamjing"],
+  "fonts": [
+    {
+      "source": "Kamjing.ttf",
+      "weight": 400
+    }
+  ]
+}

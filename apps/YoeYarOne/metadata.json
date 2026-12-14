@@ -1,0 +1,24 @@
+{
+  "id": "yoeyarone",
+  "directory": "YoeYarOne",
+  "family": "YoeYar One",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "serif",
+  "version": "1.040",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Custom",
+    "url": "http://foundry.yoeyar.com/license",
+    "attribution": "Copyright (c) 2012 by Maung Maung San, YoeYar Studios. All rights reserved."
+  },
+  "source": "Maung Maung San, YoeYar Studios",
+  "keywords": ["maung maung san, yoeyar studios", "maung maung san"],
+  "fonts": [
+    {
+      "source": "YoeYar-One.ttf",
+      "weight": 400
+    }
+  ]
+}

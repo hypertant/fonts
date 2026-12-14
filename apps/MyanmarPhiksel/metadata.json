@@ -1,0 +1,24 @@
+{
+  "id": "myanmarphiksel",
+  "directory": "MyanmarPhiksel",
+  "family": "Myanmar Phiksel",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "display",
+  "version": "2.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "Copyright 2014 Google Inc. All Rights Reserved."
+  },
+  "source": "Google Inc.",
+  "keywords": ["google inc.", "danh hong"],
+  "fonts": [
+    {
+      "source": "MyanmarPhiksel.ttf",
+      "weight": 400
+    }
+  ]
+}

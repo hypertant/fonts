@@ -1,0 +1,24 @@
+{
+  "id": "masterpieceunitype",
+  "directory": "MasterpieceUniType",
+  "family": "Masterpiece Uni Type",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "monospace",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) by Prahita Opensource Project"
+  },
+  "source": "Masterpiece",
+  "keywords": ["masterpiece", "tin myo htet"],
+  "fonts": [
+    {
+      "source": "MasterpieceUniType.ttf",
+      "weight": 400
+    }
+  ]
+}

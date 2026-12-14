@@ -1,0 +1,24 @@
+{
+  "id": "masterpieceyaychanzin",
+  "directory": "MasterpieceYayChanZin",
+  "family": "Masterpiece Yay Chan Zin",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "handwritten",
+  "version": "1.100",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) by Prahita Opensource Project"
+  },
+  "source": "Masterpiece",
+  "keywords": ["masterpiece", "tin myo htet"],
+  "fonts": [
+    {
+      "source": "MasterpieceYayChanZin.ttf",
+      "weight": 400
+    }
+  ]
+}

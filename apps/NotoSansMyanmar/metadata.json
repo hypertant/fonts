@@ -1,0 +1,24 @@
+{
+  "id": "notosansmyanmar",
+  "directory": "NotoSansMyanmar",
+  "family": "Noto Sans Myanmar",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "2.107",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)"
+  },
+  "source": "Monotype Imaging Inc.",
+  "keywords": ["monotype imaging inc.", "monotype design team"],
+  "fonts": [
+    {
+      "source": "NotoSansMyanmar-Regular.ttf",
+      "weight": 400
+    }
+  ]
+}

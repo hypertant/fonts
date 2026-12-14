@@ -1,0 +1,36 @@
+{
+  "id": "padaukbook",
+  "directory": "PadaukBook",
+  "family": "Padauk Book",
+  "weights": [400, 500, 600, 700],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "6.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2001-2025 SIL Global (https://www.sil.org/) with Reserved Font Names \"Padauk\", \"Namkio\", \"Deemawso\", and \"SIL\"."
+  },
+  "source": "SIL Global",
+  "keywords": ["sil global", "debbi hosken, becca hirsbrunner spalinger"],
+  "fonts": [
+    {
+      "source": "PadaukBook-Regular.ttf",
+      "weight": 400
+    },
+    {
+      "source": "PadaukBook-Medium.ttf",
+      "weight": 500
+    },
+    {
+      "source": "PadaukBook-SemiBold.ttf",
+      "weight": 600
+    },
+    {
+      "source": "PadaukBook-Bold.ttf",
+      "weight": 700
+    }
+  ]
+}

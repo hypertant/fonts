@@ -1,0 +1,28 @@
+{
+  "id": "myanmarsquare",
+  "directory": "MyanmarSquare",
+  "family": "Myanmar Square",
+  "weights": [300, 400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.100",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "Copyright 2014 Google Inc. All Rights Reserved."
+  },
+  "source": "Google Inc.",
+  "keywords": ["google inc.", "danh hong"],
+  "fonts": [
+    {
+      "source": "MyanmarSquareLight.ttf",
+      "weight": 300
+    },
+    {
+      "source": "MyanmarSquare.ttf",
+      "weight": 400
+    }
+  ]
+}

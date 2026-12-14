@@ -1,0 +1,24 @@
+{
+  "id": "masterpiecelakwel",
+  "directory": "MasterpieceLakwel",
+  "family": "Masterpiece Lakwel",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "handwritten",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) by Tin Myo Htet"
+  },
+  "source": "Masterpiece",
+  "keywords": ["masterpiece", "tin myo htet"],
+  "fonts": [
+    {
+      "source": "MasterpieceLakwel.ttf",
+      "weight": 400
+    }
+  ]
+}

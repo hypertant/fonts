@@ -1,0 +1,37 @@
+{
+  "id": "sm04moon",
+  "directory": "SM04Moon",
+  "family": "SM04 Moon",
+  "weights": [100, 400, 700],
+  "styles": ["normal", "italic"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2023 by Sai Moon's Design. All rights reserved."
+  },
+  "source": "Sai Moon's Design",
+  "keywords": ["sai moon's design"],
+  "fonts": [
+    {
+      "source": "SM04_Moon-Thin.ttf",
+      "weight": 100
+    },
+    {
+      "source": "SM04_Moon-Regular.ttf",
+      "weight": 400
+    },
+    {
+      "source": "SM04_Moon-Bold.ttf",
+      "weight": 700
+    },
+    {
+      "source": "SM04Moon-Italic.ttf",
+      "weight": 400,
+      "style": "italic"
+    }
+  ]
+}

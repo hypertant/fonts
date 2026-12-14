@@ -1,0 +1,57 @@
+{
+  "name": "@hypertant/myanmarthuriya",
+  "version": "0.1.0",
+  "description": "Myanmar Thuriya Myanmar font with simple CSS imports.",
+  "type": "module",
+  "main": "dist/src/index.css",
+  "style": "dist/src/index.css",
+  "types": "dist/src/index.d.css.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.css.ts",
+      "sass": "./dist/src/index.css",
+      "default": "./dist/src/index.css"
+    },
+    "./*.css": {
+      "types": "./dist/src/index.d.css.ts",
+      "sass": "./dist/src/*.css",
+      "default": "./dist/src/*.css"
+    },
+    "./*": {
+      "sass": "./dist/src/*.css",
+      "default": "./dist/src/*.css"
+    },
+    "./woff2/*": {
+      "sass": "./dist/src/woff2/*",
+      "default": "./dist/src/woff2/*"
+    },
+    "./metadata.json": "./metadata.json",
+    "./package.json": "./package.json",
+    "./LICENSE": "./LICENSE",
+    "./Apache-2.0.txt": "./Apache-2.0.txt"
+  },
+  "files": [
+    "dist",
+    "metadata.json",
+    "LICENSE",
+    "Apache-2.0.txt",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "font build .",
+    "prepublishOnly": "pnpm build",
+    "check": "font check .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write ."
+  },
+  "author": "Hypertant",
+  "license": "(MIT AND Apache-2.0)",
+  "devDependencies": {
+    "@hypertant/font-tools": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist",
+    "linkDirectory": false
+  }
+}

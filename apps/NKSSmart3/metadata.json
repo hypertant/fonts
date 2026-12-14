@@ -1,0 +1,24 @@
+{
+  "id": "nkssmart3",
+  "directory": "NKSSmart3",
+  "family": "NKSSmart3",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "1.003",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2014 by NamKhone, PJailon. All rights reserved."
+  },
+  "source": "NamKhone, PJailon",
+  "keywords": ["namkhone, pjailon", "pjailon"],
+  "fonts": [
+    {
+      "source": "NKSSmart3.ttf",
+      "weight": 400
+    }
+  ]
+}

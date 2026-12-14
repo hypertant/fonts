@@ -8,7 +8,7 @@ function fontFace(font) {
     `/* ${font.file.replace(/\.woff2$/, "")} */`,
     "@font-face {",
     `  font-family: "${font.family}";`,
-    "  font-style: normal;",
+    `  font-style: ${font.style};`,
     "  font-display: swap;",
     `  font-weight: ${font.weight};`,
     `  src: url("./woff2/${font.file}") format("woff2");`,
@@ -25,6 +25,7 @@ function packageJson({ metadata, version, directory }) {
   }
 
   const licenseFile = licenseFileName(licenseType);
+  const openLicense = /^(OFL|Apache|LGPL)/i.test(licenseType);
   const keywords = [
     id,
     ...(metadata.keywords ?? []),
@@ -85,7 +86,9 @@ function packageJson({ metadata, version, directory }) {
     files,
     keywords,
     author: "Hypertant",
-    license: `(MIT AND ${licenseType})`,
+    license: openLicense
+      ? `(MIT AND ${licenseType})`
+      : `SEE LICENSE IN ${licenseFile}`,
     homepage: `https://github.com/hypertant/fonts/tree/main/apps/${directory}`,
     repository: {
       type: "git",

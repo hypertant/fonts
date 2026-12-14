@@ -1,0 +1,24 @@
+{
+  "id": "sm08antivirus",
+  "directory": "SM08AntiVirus",
+  "family": "SM08 AntiVirus",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "display",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) 2023 by Sai Moon's Desigin. All rights reserved."
+  },
+  "source": "Sai Moon's Design",
+  "keywords": ["sai moon's design"],
+  "fonts": [
+    {
+      "source": "SM08_AntiVirus-Regular.ttf",
+      "weight": 400
+    }
+  ]
+}

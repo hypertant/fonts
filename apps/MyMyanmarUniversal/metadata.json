@@ -1,0 +1,24 @@
+{
+  "id": "mymyanmaruniversal",
+  "directory": "MyMyanmarUniversal",
+  "family": "MyMyanmar Universal",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "9.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Unknown",
+    "url": "https://font.saturngod.net/",
+    "attribution": "MyMyanmar Universal (c) 2007-2010 Technomation Studios."
+  },
+  "source": "Technomation Studios",
+  "keywords": ["technomation studios", "zaw win myat, htoo myint naung"],
+  "fonts": [
+    {
+      "source": "MyMyanmarUniversal.ttf",
+      "weight": 400
+    }
+  ]
+}

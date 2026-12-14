@@ -1,0 +1,24 @@
+{
+  "id": "masterpiecetawwin",
+  "directory": "MasterpieceTawWin",
+  "family": "Masterpiece Taw Win",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "serif",
+  "version": "1.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "OFL-1.1",
+    "url": "https://openfontlicense.org",
+    "attribution": "Copyright (c) by Prahita Opensource Project"
+  },
+  "source": "Masterpiece",
+  "keywords": ["masterpiece", "tin myo htet"],
+  "fonts": [
+    {
+      "source": "MasterpieceTawWin.ttf",
+      "weight": 400
+    }
+  ]
+}

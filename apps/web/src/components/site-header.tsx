@@ -7,9 +7,9 @@ export function SiteHeader() {
   return (
     <header className="flex items-center justify-between gap-4">
       <a className="flex items-center gap-3" href="/">
-        <img alt={COMPANY.name} className="h-8 w-auto" src="/logo.svg" />
+        <img alt={COMPANY.name} className="h-7 w-auto" src="/logo.svg" />
         <span className="text-lg font-semibold tracking-tight">
-          Myanmar Fonts
+          Fonts
         </span>
       </a>
 
@@ -18,7 +18,7 @@ export function SiteHeader() {
         className={buttonVariants({
           isIconOnly: true,
           size: "sm",
-          variant: "secondary"
+          variant: "ghost"
         })}
         href={COMPANY.repositoryUrl}
         rel="noreferrer"

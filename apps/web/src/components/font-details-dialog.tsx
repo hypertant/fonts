@@ -5,14 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 import type { Font } from "#/lib/fonts";
 
-const WEIGHT_NAMES: Record<number, string> = {
-  400: "regular",
-  500: "medium",
-  600: "semibold",
-  700: "bold",
-  800: "extrabold"
-};
-
 function familyStack(font: Font) {
   return `"${font.name}", "Myanmar Text", sans-serif`;
 }
@@ -53,18 +45,6 @@ function numbersExample(font: Font) {
   return `.burmese-numbers {
   font-family: "${font.numbers?.family}", ${familyStack(font)};
 }`;
-}
-
-function weightSummary(font: Font) {
-  const names = font.weight.map(
-    (weight) => `${WEIGHT_NAMES[weight] ?? "weight"} (${weight})`
-  );
-
-  if (names.length === 1) {
-    return `${font.package} only includes ${names[0]}. There is no variable or italic font. The browser will fake bold and italics.`;
-  }
-
-  return `${font.package} loads ${names.join(", ")}. There is no variable or italic font. The browser will fake other weights and italics.`;
 }
 
 function importsFor(font: Font) {
@@ -214,8 +194,6 @@ export function FontDetailsDialog({
                   <CodeBlock code={cdnExample(font)} filename="index.html" />
                 </Tabs.Panel>
               </Tabs>
-
-              <p className="text-xs text-muted">Use one method, not both.</p>
             </Section>
 
             <Section title="Imports">
@@ -245,7 +223,9 @@ export function FontDetailsDialog({
                 </table>
               </div>
 
-              <p className="text-xs text-muted">{weightSummary(font)}</p>
+              <p className="text-xs text-muted">
+                Other weights and italics are browser-faked.
+              </p>
             </Section>
 
             {font.numbers ? (

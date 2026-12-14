@@ -77,7 +77,7 @@ export function AboutDialog() {
                 <br />
                 <br />
                 မှတ်ချက်။ ။ကျွန်တော်တို့ရဲ့ Website မှာ Paid fonts တွေ၊ Distribution လုပ်လို့မရတဲ့
-                Font တွေ လုံးဝ မတင်ထားပါဘူးခင်ဗျာ။ ပယ်ဖျက်ချင်တဲ့ font ပါရင်လဲ ဖြုတ်ချပေးပါမည်။
+                Font တွေ <strong className="text-danger">လုံးဝ</strong> မတင်ထားပါဘူးခင်ဗျာ။ ပယ်ဖျက်ချင်တဲ့ font ပါရင်လဲ ဖြုတ်ချပေးပါမည်။
               </div>
               <section className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">

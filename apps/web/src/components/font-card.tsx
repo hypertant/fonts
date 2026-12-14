@@ -33,7 +33,7 @@ function isWeightLoaded(name: string, weight: number, text: string) {
   );
 }
 
-function loadWeight(name: string, weight: number, text: string) {
+async function loadWeight(name: string, weight: number, text: string) {
   if (!supportsFontLoading()) {
     return Promise.resolve();
   }

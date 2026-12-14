@@ -1,6 +1,7 @@
 import { Button, buttonVariants, Link, useTheme } from "@heroui/react";
 import { IconBrandGithub, IconMoon, IconSun } from "@tabler/icons-react";
 
+import { AboutDialog } from "#/components/about-dialog";
 import { COMPANY } from "#/lib/config";
 
 export function SiteHeader() {
@@ -14,6 +15,8 @@ export function SiteHeader() {
       </a>
 
       <div className="flex items-center gap-2">
+        <AboutDialog />
+
         <Link
           aria-label="View the font repository on GitHub"
           className={buttonVariants({

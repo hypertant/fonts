@@ -1,7 +1,8 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-
+import { ErrorComponent } from "#/components/error";
+import { NotFoundComponent } from "#/components/not-found";
 import { seo } from "#/lib/seo";
 import { themeInitScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
@@ -30,7 +31,9 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.ico" }
     ]
   }),
-  shellComponent: RootDocument
+  shellComponent: RootDocument,
+  notFoundComponent: NotFoundComponent,
+  errorComponent: ErrorComponent
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {

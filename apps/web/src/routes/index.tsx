@@ -133,9 +133,7 @@ function Home() {
 
     return font ? [font] : [];
   });
-  const visibleFonts = matchingFonts.filter(
-    (font) => !favorites.includes(font.id)
-  );
+  const visibleFonts = matchingFonts;
   const totalPages = Math.max(1, Math.ceil(visibleFonts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageFonts = visibleFonts.slice(

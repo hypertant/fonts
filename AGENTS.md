@@ -14,6 +14,7 @@
 ## Adding a font
 
 - Add the new font to the list in `README.md` whenever a font package is added under `apps/`, linking to its npm package.
+- Check the font's license before adding or publishing it. Do not add or publish paid fonts or fonts whose licenses prohibit redistribution; decline them and explain the license issue.
 
 ## Code Comments
 

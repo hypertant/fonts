@@ -4,6 +4,8 @@ A collection of standardized Myanmar fonts, each available as a small npm packag
 
 For more information, visit [fonts.hypertant.com](https://fonts.hypertant.com).
 
+We do not publish paid fonts or fonts whose licenses do not allow redistribution.
+
 ## Fonts
 
 - [Aka01](https://www.npmjs.com/package/@hypertant/aka01)

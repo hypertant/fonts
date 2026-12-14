@@ -1,7 +1,7 @@
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { compress } from "wawoff2";
-import { readFontConfig } from "./config.mjs";
+import { licenseFileName, readFontConfig } from "./config.mjs";
 
 function fontFace(font) {
   return [
@@ -17,15 +17,14 @@ function fontFace(font) {
   ].join("\n");
 }
 
-function packageJson({ metadata, version }) {
+function packageJson({ metadata, version, directory }) {
   const id = metadata.id;
   const licenseType = metadata.license?.type;
   if (!licenseType) {
     throw new Error(`${id}: metadata.json is missing "license.type"`);
   }
 
-  const isLgpl = /LGPL/i.test(licenseType);
-  const licenseFile = isLgpl ? "LGPL.txt" : "OFL.txt";
+  const licenseFile = licenseFileName(licenseType);
   const keywords = [
     id,
     ...(metadata.keywords ?? []),
@@ -87,11 +86,11 @@ function packageJson({ metadata, version }) {
     keywords,
     author: "Hypertant",
     license: `(MIT AND ${licenseType})`,
-    homepage: `https://github.com/hypertant/fonts/tree/main/apps/${id}`,
+    homepage: `https://github.com/hypertant/fonts/tree/main/apps/${directory}`,
     repository: {
       type: "git",
       url: "git+https://github.com/hypertant/fonts.git",
-      directory: `apps/${id}`
+      directory: `apps/${directory}`
     },
     publishConfig: {
       access: "public"
@@ -110,7 +109,8 @@ async function copyIfExists(root, dist, file) {
 }
 
 export async function buildFont(dir) {
-  const { root, metadata, version, fonts } = await readFontConfig(dir);
+  const { root, metadata, version, fonts, directory } =
+    await readFontConfig(dir);
   const dist = join(root, "dist");
   const srcDir = join(dist, "src");
   const distWoff2Dir = join(srcDir, "woff2");
@@ -148,15 +148,18 @@ export async function buildFont(dir) {
 
   await writeFile(join(srcDir, "index.d.css.ts"), "export {};\n");
 
-  await copyIfExists(root, dist, "README.md");
-  await copyIfExists(root, dist, "LICENSE");
-  await copyIfExists(root, dist, "OFL.txt");
-  await copyIfExists(root, dist, "LGPL.txt");
-  await copyIfExists(root, dist, "metadata.json");
+  for (const file of [
+    "README.md",
+    "LICENSE",
+    licenseFileName(metadata.license?.type),
+    "metadata.json"
+  ]) {
+    await copyIfExists(root, dist, file);
+  }
 
   await writeFile(
     join(dist, "package.json"),
-    `${JSON.stringify(packageJson({ metadata, version }), null, 2)}\n`
+    `${JSON.stringify(packageJson({ metadata, version, directory }), null, 2)}\n`
   );
   console.log(
     `generated dist/package.json -> @hypertant/${metadata.id}@${version}`

@@ -211,6 +211,30 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
+  apps/MyanmarAngoun:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarChatu:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
+  apps/MyanmarGantgaw:
+    devDependencies:
+      '@hypertant/font-tools':
+        specifier: workspace:*
+        version: link:../../packages/font-tools
+    linkDirectory: false
+    publishDirectory: dist
+
   apps/Padauk:
     devDependencies:
       '@hypertant/font-tools':
@@ -240,16 +264,25 @@ importers:
         version: 3.2.9(tailwindcss@4.3.5)
       '@hypertant/aka01':
         specifier: workspace:*
-        version: link:../aka01
+        version: link:../Aka01
       '@hypertant/myanmar3':
         specifier: workspace:*
-        version: link:../myanmar3
+        version: link:../Myanmar3
+      '@hypertant/myanmarangoun':
+        specifier: workspace:*
+        version: link:../MyanmarAngoun
+      '@hypertant/myanmarchatu':
+        specifier: workspace:*
+        version: link:../MyanmarChatu
+      '@hypertant/myanmargantgaw':
+        specifier: workspace:*
+        version: link:../MyanmarGantgaw
       '@hypertant/padauk':
         specifier: workspace:*
-        version: link:../padauk
+        version: link:../Padauk
       '@hypertant/pyidaungsu':
         specifier: workspace:*
-        version: link:../pyidaungsu
+        version: link:../Pyidaungsu
       '@tabler/icons-react':
         specifier: ^3.57.0
         version: 3.57.0(react@19.3.1)

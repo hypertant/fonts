@@ -1,5 +1,6 @@
 {
   "id": "aka01",
+  "directory": "Aka01",
   "family": "Aka01",
   "weights": [400, 500, 700],
   "styles": ["normal"],

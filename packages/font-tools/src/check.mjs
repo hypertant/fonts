@@ -1,6 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { readFontConfig } from "./config.mjs";
+import { licenseFileName, readFontConfig } from "./config.mjs";
 
 async function requireFile(path) {
   try {
@@ -34,9 +34,7 @@ export async function checkFont(dir) {
     await requireFile(join(dist, "src", sheet));
   }
 
-  const licenseFile = /LGPL/i.test(metadata.license?.type ?? "")
-    ? "LGPL.txt"
-    : "OFL.txt";
+  const licenseFile = licenseFileName(metadata.license?.type);
   for (const file of ["README.md", "LICENSE", "metadata.json", licenseFile]) {
     await requireFile(join(dist, file));
   }

@@ -1,0 +1,19 @@
+{
+  "id": "myanmargantgaw",
+  "directory": "MyanmarGantgaw",
+  "family": "Myanmar Gantgaw",
+  "weights": [400],
+  "styles": ["normal"],
+  "variable": false,
+  "category": "sans-serif",
+  "version": "2.000",
+  "lastModified": "2026-12-14",
+  "license": {
+    "type": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "Copyright 2014 Google Inc. All Rights Reserved."
+  },
+  "source": "Google Inc.",
+  "keywords": ["google", "danh hong"],
+  "fonts": [{ "source": "MyanmarGantgaw.ttf", "weight": 400 }]
+}

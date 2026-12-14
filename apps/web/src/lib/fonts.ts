@@ -1,5 +1,8 @@
 import aka01Metadata from "@hypertant/aka01/metadata.json";
 import myanmar3Metadata from "@hypertant/myanmar3/metadata.json";
+import myanmarangounMetadata from "@hypertant/myanmarangoun/metadata.json";
+import myanmarchatuMetadata from "@hypertant/myanmarchatu/metadata.json";
+import myanmargantgawMetadata from "@hypertant/myanmargantgaw/metadata.json";
 import padaukMetadata from "@hypertant/padauk/metadata.json";
 import pyidaungsuMetadata from "@hypertant/pyidaungsu/metadata.json";
 
@@ -17,6 +20,7 @@ export interface FontNumbers {
 
 export interface Font {
   id: string;
+  directory: string;
   name: string;
   package: string;
   version: string;
@@ -34,6 +38,7 @@ export interface Font {
 
 interface FontMetadata {
   id: string;
+  directory?: string;
   family: string;
   weights: number[];
   styles: string[];
@@ -50,9 +55,15 @@ interface FontMetadata {
 }
 
 function licenseName(type: string) {
-  return type === "LGPL-2.1-or-later"
-    ? "GNU Lesser General Public License 2.1 or later"
-    : "SIL Open Font License 1.1";
+  if (type === "LGPL-2.1-or-later") {
+    return "GNU Lesser General Public License 2.1 or later";
+  }
+
+  if (type === "Apache-2.0") {
+    return "Apache License 2.0";
+  }
+
+  return "SIL Open Font License 1.1";
 }
 
 function licenseFrom(metadata: FontMetadata, file: string): FontLicense {
@@ -79,6 +90,7 @@ function fontFrom(
 ): Font {
   return {
     id: metadata.id,
+    directory: metadata.directory ?? metadata.id,
     name: metadata.family,
     package: `@hypertant/${metadata.id}`,
     version: options.packageVersion,
@@ -102,6 +114,18 @@ export const FONTS: Font[] = [
   }),
   fontFrom(myanmar3Metadata, {
     licenseFile: "LGPL.txt",
+    packageVersion: "0.1.0"
+  }),
+  fontFrom(myanmarangounMetadata, {
+    licenseFile: "Apache-2.0.txt",
+    packageVersion: "0.1.0"
+  }),
+  fontFrom(myanmarchatuMetadata, {
+    licenseFile: "Apache-2.0.txt",
+    packageVersion: "0.1.0"
+  }),
+  fontFrom(myanmargantgawMetadata, {
+    licenseFile: "Apache-2.0.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(padaukMetadata, {

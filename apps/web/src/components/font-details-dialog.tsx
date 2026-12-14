@@ -405,7 +405,7 @@ export function FontDetailsDialog({
                 . See{" "}
                 <a
                   className="text-accent hover:underline"
-                  href={`https://github.com/hypertant/fonts/blob/main/apps/${font.id}/${font.license.file}`}
+                  href={`https://github.com/hypertant/fonts/blob/main/apps/${font.directory}/${font.license.file}`}
                   rel="noreferrer"
                   target="_blank"
                 >

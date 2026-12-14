@@ -1,5 +1,6 @@
 {
   "id": "myanmar3",
+  "directory": "Myanmar3",
   "family": "Myanmar3",
   "weights": [400],
   "styles": ["normal"],

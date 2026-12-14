@@ -58,6 +58,12 @@ export async function resolveFontDir(root, target) {
   throw new Error(`Unknown font: ${target}`);
 }
 
+export function licenseFileName(type = "") {
+  if (/LGPL/i.test(type)) return "LGPL.txt";
+  if (/Apache/i.test(type)) return "Apache-2.0.txt";
+  return "OFL.txt";
+}
+
 export async function readFontConfig(dir) {
   const root = resolve(dir);
   const metadata = JSON.parse(
@@ -115,5 +121,12 @@ export async function readFontConfig(dir) {
     };
   });
 
-  return { root, metadata, manifest, version, fonts };
+  return {
+    root,
+    metadata,
+    manifest,
+    version,
+    fonts,
+    directory: basename(root)
+  };
 }

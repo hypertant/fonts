@@ -1,5 +1,6 @@
 {
   "id": "pyidaungsu",
+  "directory": "Pyidaungsu",
   "family": "Pyidaungsu",
   "weights": [400, 700],
   "styles": ["normal"],

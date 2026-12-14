@@ -1,13 +1,9 @@
 import {
-  Button,
-  buttonVariants,
   Card,
-  Link,
   ToggleButton,
   ToggleButtonGroup,
   useOverlayState
 } from "@heroui/react";
-import { IconBook2 } from "@tabler/icons-react";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -103,8 +99,16 @@ export function FontCard({ font, preview }: FontCardProps) {
         <Card.Header>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <Card.Title style={{ fontFamily: fontStack(font.name) }}>
-                {font.name}
+              <Card.Title>
+                <button
+                  aria-label={`View ${font.name} details`}
+                  className="cursor-pointer text-left hover:underline"
+                  style={{ fontFamily: fontStack(font.name) }}
+                  type="button"
+                  onClick={details.open}
+                >
+                  {font.name}
+                </button>
               </Card.Title>
               <Card.Description>{font.package}</Card.Description>
             </div>
@@ -162,32 +166,6 @@ export function FontCard({ font, preview }: FontCardProps) {
             {preview}
           </p>
         </Card.Content>
-
-        <Card.Footer className="justify-between gap-3">
-          <Button
-            className="text-accent"
-            size="sm"
-            variant="ghost"
-            onPress={details.open}
-          >
-            <IconBook2 aria-hidden="true" size={16} />
-            Details
-          </Button>
-
-          <Link
-            className={buttonVariants({
-              size: "sm",
-              variant: "ghost",
-              className: "text-accent"
-            })}
-            href={font.url}
-            rel="noreferrer"
-            target="_blank"
-          >
-            View on npmx
-            <Link.Icon />
-          </Link>
-        </Card.Footer>
       </Card>
 
       <FontDetailsDialog

@@ -1,4 +1,4 @@
-import { Button, Modal, Tabs } from "@heroui/react";
+import { Button, Link, Modal, Tabs } from "@heroui/react";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
@@ -68,12 +68,12 @@ function importsFor(font: Font) {
     })),
     ...(font.numbers
       ? [
-          {
-            name: `${font.package}/${font.numbers.stylesheet}`,
-            family: font.numbers.family,
-            weights: "400"
-          }
-        ]
+        {
+          name: `${font.package}/${font.numbers.stylesheet}`,
+          family: font.numbers.family,
+          weights: "400"
+        }
+      ]
       : [])
   ];
 }
@@ -156,9 +156,20 @@ export function FontDetailsDialog({
             <Modal.Heading style={{ fontFamily: `"${font.name}", sans-serif` }}>
               {font.name}
             </Modal.Heading>
-            <p className="text-sm text-muted">
-              {font.package} · v{font.version}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-muted">
+                {font.package} · v{font.version}
+              </p>
+              <Link
+                className="text-sm font-medium text-accent hover:underline"
+                href={font.url}
+                rel="noreferrer"
+                target="_blank"
+              >
+                View on npmx
+                <Link.Icon />
+              </Link>
+            </div>
           </Modal.Header>
 
           <Modal.Body className="flex flex-col gap-6">
@@ -178,7 +189,7 @@ export function FontDetailsDialog({
                       <Tabs.Indicator />
                     </Tabs.Tab>
                     <Tabs.Tab id="js">
-                      TypeScript / JavaScript
+                      TS / JS
                       <Tabs.Indicator />
                     </Tabs.Tab>
                     <Tabs.Tab id="cdn">

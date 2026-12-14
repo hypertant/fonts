@@ -87,7 +87,7 @@ export function HowToDialog() {
 
   return (
     <>
-      <Button size="sm" variant="ghost" onPress={state.open}>
+      <Button size="sm" variant="ghost" className="text-accent" onPress={state.open}>
         How to
       </Button>
 

@@ -26,7 +26,6 @@ export interface Font {
   source: string;
   styles: string[];
   variable: boolean;
-  published: boolean;
   url: string;
   weight: number[];
   license: FontLicense;
@@ -76,7 +75,6 @@ function fontFrom(
     licenseFile: string;
     packageVersion: string;
     numbers?: FontNumbers;
-    published?: boolean;
   }
 ): Font {
   return {
@@ -90,7 +88,6 @@ function fontFrom(
     source: metadata.source,
     styles: metadata.styles,
     variable: metadata.variable,
-    published: options.published ?? false,
     url: `https://www.npmjs.com/package/@hypertant/${metadata.id}`,
     weight: metadata.weights,
     license: licenseFrom(metadata, options.licenseFile),
@@ -101,23 +98,19 @@ function fontFrom(
 export const FONTS: Font[] = [
   fontFrom(aka01Metadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0",
-    published: true
+    packageVersion: "0.1.0"
   }),
   fontFrom(myanmar3Metadata, {
     licenseFile: "LGPL.txt",
-    packageVersion: "0.1.0",
-    published: true
+    packageVersion: "0.1.0"
   }),
   fontFrom(padaukMetadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0",
-    published: true
+    packageVersion: "0.1.0"
   }),
   fontFrom(pyidaungsuMetadata, {
     licenseFile: "OFL.txt",
     packageVersion: "0.1.0",
-    published: true,
     numbers: {
       family: "Pyidaungsu Numbers",
       stylesheet: "numbers.css"

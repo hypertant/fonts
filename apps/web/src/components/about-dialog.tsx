@@ -73,7 +73,7 @@ export function AboutDialog() {
                 <br />
                 လက်ရှိမှာ ကျွန်တော်တို့ ရှာတွေ့သမျှ font တော်တော်များများ ထည့်ထားပါတယ်။ font အသစ်
                 ထည့်ချင်တယ်ဆိုရင်တော့ GitHub မှာ Issue ဖွင့်တာဖြစ်ဖြစ်၊ ကျွန်တော့်တို့ကို email က
-                ဆက်သွယ်တာဖြစ်ဖြစ်၊ အဆင်ပြေတဲ့ socail ကနေ ဆက်သွယ်လို့ ရပါတယ်ခင်ဗျာ။
+                ဆက်သွယ်တာဖြစ်ဖြစ်၊ အဆင်ပြေတဲ့ social ကနေ ဆက်သွယ်လို့ ရပါတယ်ခင်ဗျာ။
               </div>
               <section className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
@@ -82,16 +82,17 @@ export function AboutDialog() {
 
                 <ul className="flex flex-col gap-2">
                   {INSPIRATIONS.map((inspiration) => (
-                    <Link
-                      className="text-sm font-medium text-accent hover:underline"
-                      href={inspiration.url}
-                      key={inspiration.name}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      {inspiration.name}
-                      <Link.Icon />
-                    </Link>
+                    <li key={inspiration.name}>
+                      <Link
+                        className="text-sm font-medium text-accent hover:underline"
+                        href={inspiration.url}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        {inspiration.name}
+                        <Link.Icon />
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               </section>

@@ -30,9 +30,7 @@ pnpm font publish @hypertant/pyidaungsu
 `--filter` (or the `pnpm font publish` shortcut). The npm version lives in the
 font's `package.json`.
 
-The website hides npm install and CDN instructions until a font is marked as
-published. Set `published: true` for the matching entry in
-`apps/web/src/lib/fonts.ts` after the package is on npm.
+Every font listed on the website is expected to have a published npm package.
 
 ## License
 

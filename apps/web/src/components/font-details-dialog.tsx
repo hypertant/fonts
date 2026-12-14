@@ -230,79 +230,50 @@ export function FontDetailsDialog({
               <p className="text-sm text-muted">
                 {font.package} · v{font.version}
               </p>
-              {font.published ? (
-                <Link
-                  className="text-sm font-medium text-accent hover:underline"
-                  href={font.url}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  View on npm
-                  <Link.Icon />
-                </Link>
-              ) : (
-                <span className="rounded-full bg-default px-2 py-0.5 text-xs font-medium text-muted">
-                  Coming soon
-                </span>
-              )}
+              <Link
+                className="text-sm font-medium text-accent hover:underline"
+                href={font.url}
+                rel="noreferrer"
+                target="_blank"
+              >
+                View on npm
+                <Link.Icon />
+              </Link>
             </div>
           </Modal.Header>
 
           <Modal.Body className="flex flex-col gap-6">
             <Section title="Install">
-              {font.published ? (
-                <>
-                  <ToggleButtonGroup
-                    aria-label="Package manager"
-                    className="gap-1"
-                    disallowEmptySelection
-                    isDetached
-                    selectedKeys={new Set([packageManager])}
-                    selectionMode="single"
-                    size="sm"
-                    onSelectionChange={(keys) => {
-                      const [next] = keys;
+              <ToggleButtonGroup
+                aria-label="Package manager"
+                className="gap-1"
+                disallowEmptySelection
+                isDetached
+                selectedKeys={new Set([packageManager])}
+                selectionMode="single"
+                size="sm"
+                onSelectionChange={(keys) => {
+                  const [next] = keys;
 
-                      if (next !== undefined) {
-                        selectPackageManager(String(next));
-                      }
-                    }}
+                  if (next !== undefined) {
+                    selectPackageManager(String(next));
+                  }
+                }}
+              >
+                {PACKAGE_MANAGERS.map((manager) => (
+                  <ToggleButton
+                    className="h-8 rounded-2xl px-3 text-xs"
+                    id={manager.id}
+                    key={manager.id}
                   >
-                    {PACKAGE_MANAGERS.map((manager) => (
-                      <ToggleButton
-                        className="h-8 rounded-2xl px-3 text-xs"
-                        id={manager.id}
-                        key={manager.id}
-                      >
-                        {manager.label}
-                      </ToggleButton>
-                    ))}
-                  </ToggleButtonGroup>
-                  <CodeBlock
-                    code={`${installCommand(packageManager)} ${font.package}`}
-                    filename="Terminal"
-                  />
-                </>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <p className="text-xs text-muted">
-                    <span className="font-semibold text-foreground">
-                      Coming soon.
-                    </span>{" "}
-                    {font.package} is not published to npm yet, so the install
-                    and CDN instructions are hidden for now.
-                  </p>
-                  <Link
-                    className="w-fit text-xs font-medium text-accent hover:underline"
-                    href={`https://github.com/hypertant/fonts/tree/main/apps/${font.id}`}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    View the font source
-                    <Link.Icon />
-                  </Link>
-                </div>
-              )}
+                    {manager.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+              <CodeBlock
+                code={`${installCommand(packageManager)} ${font.package}`}
+                filename="Terminal"
+              />
             </Section>
 
             <Section title="Font details">
@@ -330,118 +301,94 @@ export function FontDetailsDialog({
               </dl>
             </Section>
 
-            {font.published ? (
-              <>
-                <Section title="Use">
-                  <Tabs defaultSelectedKey="css">
-                    <Tabs.ListContainer>
-                      <Tabs.List aria-label={`How to use ${font.name}`}>
-                        <Tabs.Tab id="css">
-                          CSS
-                          <Tabs.Indicator />
-                        </Tabs.Tab>
-                        <Tabs.Tab id="js">
-                          TS / JS
-                          <Tabs.Indicator />
-                        </Tabs.Tab>
-                        <Tabs.Tab id="cdn">
-                          CDN
-                          <Tabs.Indicator />
-                        </Tabs.Tab>
-                      </Tabs.List>
-                    </Tabs.ListContainer>
+            <Section title="Use">
+              <Tabs defaultSelectedKey="css">
+                <Tabs.ListContainer>
+                  <Tabs.List aria-label={`How to use ${font.name}`}>
+                    <Tabs.Tab id="css">
+                      CSS
+                      <Tabs.Indicator />
+                    </Tabs.Tab>
+                    <Tabs.Tab id="js">
+                      TS / JS
+                      <Tabs.Indicator />
+                    </Tabs.Tab>
+                    <Tabs.Tab id="cdn">
+                      CDN
+                      <Tabs.Indicator />
+                    </Tabs.Tab>
+                  </Tabs.List>
+                </Tabs.ListContainer>
 
-                    <Tabs.Panel className="pt-4" id="css">
-                      <CodeBlock
-                        code={cssExample(font)}
-                        filename="styles.css"
-                      />
-                    </Tabs.Panel>
+                <Tabs.Panel className="pt-4" id="css">
+                  <CodeBlock code={cssExample(font)} filename="styles.css" />
+                </Tabs.Panel>
 
-                    <Tabs.Panel className="flex flex-col gap-3 pt-4" id="js">
-                      <CodeBlock
-                        code={jsExample(font)}
-                        filename="src/main.ts"
-                      />
-                      <CodeBlock
-                        code={styleExample(font)}
-                        filename="style.css"
-                      />
-                    </Tabs.Panel>
+                <Tabs.Panel className="flex flex-col gap-3 pt-4" id="js">
+                  <CodeBlock code={jsExample(font)} filename="src/main.ts" />
+                  <CodeBlock code={styleExample(font)} filename="style.css" />
+                </Tabs.Panel>
 
-                    <Tabs.Panel className="pt-4" id="cdn">
-                      <CodeBlock
-                        code={cdnExample(font)}
-                        filename="index.html"
-                      />
-                    </Tabs.Panel>
-                  </Tabs>
-                </Section>
+                <Tabs.Panel className="pt-4" id="cdn">
+                  <CodeBlock code={cdnExample(font)} filename="index.html" />
+                </Tabs.Panel>
+              </Tabs>
+            </Section>
 
-                <Section title="Italic">
-                  <p className="text-xs text-muted">
-                    {font.name} has no italic face, so the browser synthesizes
-                    it. Add{" "}
-                    <code className="font-mono">font-style: italic;</code> where
-                    needed.
-                  </p>
-                  <CodeBlock code={italicExample(font)} filename="styles.css" />
-                </Section>
+            <Section title="Italic">
+              <p className="text-xs text-muted">
+                {font.name} has no italic face, so the browser synthesizes it.
+                Add <code className="font-mono">font-style: italic;</code> where
+                needed.
+              </p>
+              <CodeBlock code={italicExample(font)} filename="styles.css" />
+            </Section>
 
-                <Section title="Imports">
-                  <div className="overflow-x-auto rounded-xl border border-border">
-                    <table className="w-full border-collapse text-left text-xs">
-                      <thead className="bg-surface-secondary text-muted">
-                        <tr>
-                          <th className="px-3 py-2 font-medium">Import</th>
-                          <th className="px-3 py-2 font-medium">Family</th>
-                          <th className="px-3 py-2 font-medium">Weights</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {importsFor(font).map((entry) => (
-                          <tr
-                            className="border-t border-border/70"
-                            key={entry.name}
-                          >
-                            <td className="px-3 py-2 font-mono">
-                              {entry.name}
-                            </td>
-                            <td className="px-3 py-2">{entry.family}</td>
-                            <td className="px-3 py-2 text-muted">
-                              {entry.weights}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+            <Section title="Imports">
+              <div className="overflow-x-auto rounded-xl border border-border">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead className="bg-surface-secondary text-muted">
+                    <tr>
+                      <th className="px-3 py-2 font-medium">Import</th>
+                      <th className="px-3 py-2 font-medium">Family</th>
+                      <th className="px-3 py-2 font-medium">Weights</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {importsFor(font).map((entry) => (
+                      <tr
+                        className="border-t border-border/70"
+                        key={entry.name}
+                      >
+                        <td className="px-3 py-2 font-mono">{entry.name}</td>
+                        <td className="px-3 py-2">{entry.family}</td>
+                        <td className="px-3 py-2 text-muted">
+                          {entry.weights}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
-                  <p className="text-xs text-muted">
-                    Other weights and italics are browser-faked.
-                  </p>
-                </Section>
+              <p className="text-xs text-muted">
+                Other weights and italics are browser-faked.
+              </p>
+            </Section>
 
-                {font.numbers ? (
-                  <Section title="Numbers">
-                    <p className="text-xs text-muted">
-                      {font.package} already supports normal numbers.{" "}
-                      <code className="font-mono">
-                        {font.numbers.stylesheet}
-                      </code>{" "}
-                      is a separate family that turns ASCII digits (
-                      <code className="font-mono">123</code>) into Myanmar
-                      numerals (<code className="font-mono">၁၂၃</code>). The
-                      numbers family must come first in the font stack. It has
-                      only a 400 weight, so bold text will be faked.
-                    </p>
-                    <CodeBlock
-                      code={numbersExample(font)}
-                      filename="styles.css"
-                    />
-                  </Section>
-                ) : null}
-              </>
+            {font.numbers ? (
+              <Section title="Numbers">
+                <p className="text-xs text-muted">
+                  {font.package} already supports normal numbers.{" "}
+                  <code className="font-mono">{font.numbers.stylesheet}</code>{" "}
+                  is a separate family that turns ASCII digits (
+                  <code className="font-mono">123</code>) into Myanmar numerals
+                  (<code className="font-mono">၁၂၃</code>). The numbers family
+                  must come first in the font stack. It has only a 400 weight,
+                  so bold text will be faked.
+                </p>
+                <CodeBlock code={numbersExample(font)} filename="styles.css" />
+              </Section>
             ) : null}
 
             <Section title="License">

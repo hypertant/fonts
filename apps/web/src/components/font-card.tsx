@@ -137,15 +137,8 @@ export function FontCard({
                   {font.name}
                 </button>
               </Card.Title>
-              <Card.Description className="flex flex-wrap items-center gap-2">
-                <span>
-                  {font.package} · {font.category}
-                </span>
-                {font.published ? null : (
-                  <span className="rounded-full bg-default px-2 py-0.5 text-[10px] font-medium text-muted">
-                    coming soon
-                  </span>
-                )}
+              <Card.Description>
+                {font.package} · {font.category}
               </Card.Description>
             </div>
 

@@ -5,7 +5,7 @@ import {
   ToggleButton,
   ToggleButtonGroup
 } from "@heroui/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Font } from "#/lib/fonts";
 
@@ -18,8 +18,62 @@ function fontStack(name: string) {
   return `"${name}", sans-serif`;
 }
 
+function fontFaceDescriptor(name: string, weight: number) {
+  return `${weight} 1em "${name}"`;
+}
+
+function supportsFontLoading() {
+  return typeof document !== "undefined" && "fonts" in document;
+}
+
+function isWeightLoaded(name: string, weight: number, text: string) {
+  return (
+    supportsFontLoading() &&
+    document.fonts.check(fontFaceDescriptor(name, weight), text)
+  );
+}
+
+function loadWeight(name: string, weight: number, text: string) {
+  if (!supportsFontLoading()) {
+    return Promise.resolve();
+  }
+
+  return document.fonts
+    .load(fontFaceDescriptor(name, weight), text)
+    .then(() => undefined)
+    .catch(() => undefined);
+}
+
 export function FontCard({ font, preview }: FontCardProps) {
-  const [weight, setWeight] = useState(font.weight[0] ?? 400);
+  const initialWeight = font.weight[0] ?? 400;
+  const [weight, setWeight] = useState(initialWeight);
+  const [renderedWeight, setRenderedWeight] = useState(initialWeight);
+  const requestedWeight = useRef(initialWeight);
+
+  useEffect(() => {
+    for (const option of font.weight) {
+      void loadWeight(font.name, option, preview);
+    }
+  }, [font.name, font.weight, preview]);
+
+  function selectWeight(next: number) {
+    setWeight(next);
+    requestedWeight.current = next;
+
+    if (isWeightLoaded(font.name, next, preview)) {
+      setRenderedWeight(next);
+      return;
+    }
+
+    void loadWeight(font.name, next, preview).then(() => {
+      if (
+        requestedWeight.current === next &&
+        isWeightLoaded(font.name, next, preview)
+      ) {
+        setRenderedWeight(next);
+      }
+    });
+  }
 
   return (
     <Card className="w-full">
@@ -44,7 +98,7 @@ export function FontCard({ font, preview }: FontCardProps) {
               const [next] = keys;
 
               if (next !== undefined) {
-                setWeight(Number(next));
+                selectWeight(Number(next));
               }
             }}
           >
@@ -65,7 +119,10 @@ export function FontCard({ font, preview }: FontCardProps) {
       <Card.Content>
         <p
           className="min-h-24 whitespace-pre-wrap text-lg leading-loose sm:text-xl"
-          style={{ fontFamily: fontStack(font.name), fontWeight: weight }}
+          style={{
+            fontFamily: fontStack(font.name),
+            fontWeight: renderedWeight
+          }}
         >
           {preview}
         </p>
@@ -73,7 +130,11 @@ export function FontCard({ font, preview }: FontCardProps) {
 
       <Card.Footer>
         <Link
-          className={buttonVariants({ size: "sm", variant: "ghost", className: "text-accent" })}
+          className={buttonVariants({
+            size: "sm",
+            variant: "ghost",
+            className: "text-accent"
+          })}
           href={font.url}
           rel="noreferrer"
           target="_blank"

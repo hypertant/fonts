@@ -195,7 +195,7 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  apps/aka01:
+  apps/Aka01:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*
@@ -203,7 +203,7 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
-  apps/myanmar3:
+  apps/Myanmar3:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*
@@ -211,7 +211,7 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
-  apps/padauk:
+  apps/Padauk:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*
@@ -219,7 +219,7 @@ importers:
     linkDirectory: false
     publishDirectory: dist
 
-  apps/pyidaungsu:
+  apps/Pyidaungsu:
     devDependencies:
       '@hypertant/font-tools':
         specifier: workspace:*

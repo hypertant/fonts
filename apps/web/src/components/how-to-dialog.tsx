@@ -1,24 +1,20 @@
 import { Button, Modal, Tabs, useOverlayState } from "@heroui/react";
-import {
-  IconCheck,
-  IconCopy,
-  IconHelpCircle
-} from "@tabler/icons-react";
+import { IconCheck, IconCopy } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-
-const FONT_FAMILY = '"Pyidaungsu", sans-serif';
-const EXAMPLE_TEXT =
-  "သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။";
 
 const CSS_EXAMPLE = `@import "@hypertant/pyidaungsu";
 
 body {
-  font-family: "Pyidaungsu", sans-serif;
+  font-family: "Pyidaungsu", "Myanmar Text", sans-serif;
 }`;
 
 const JS_EXAMPLE = `import "@hypertant/pyidaungsu";
+import "./style.css";`;
 
-document.body.style.fontFamily = '"Pyidaungsu", sans-serif';`;
+const STYLE_EXAMPLE = `body {
+  font-family: "Pyidaungsu", "Myanmar Text", sans-serif;
+}`;
 
 const CDN_EXAMPLE = `<link
   rel="stylesheet"
@@ -27,11 +23,38 @@ const CDN_EXAMPLE = `<link
 
 <style>
   body {
-    font-family: "Pyidaungsu", sans-serif;
+    font-family: "Pyidaungsu", "Myanmar Text", sans-serif;
   }
 </style>`;
 
+const NUMBERS_EXAMPLE = `.burmese-numbers {
+  font-family: "Pyidaungsu Numbers", "Pyidaungsu", sans-serif;
+}`;
+
 const INSTALL_COMMAND = "npm install @hypertant/pyidaungsu";
+
+const IMPORTS = [
+  {
+    name: "@hypertant/pyidaungsu",
+    family: "Pyidaungsu",
+    weights: "400, 700"
+  },
+  {
+    name: "@hypertant/pyidaungsu/400.css",
+    family: "Pyidaungsu",
+    weights: "400"
+  },
+  {
+    name: "@hypertant/pyidaungsu/700.css",
+    family: "Pyidaungsu",
+    weights: "700"
+  },
+  {
+    name: "@hypertant/pyidaungsu/numbers.css",
+    family: "Pyidaungsu Numbers",
+    weights: "400"
+  }
+] as const;
 
 interface CodeBlockProps {
   code: string;
@@ -82,12 +105,26 @@ function CodeBlock({ code, filename }: CodeBlockProps) {
   );
 }
 
+function Section({ children, title }: { children: ReactNode; title: string }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h3 className="text-sm font-semibold">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
 export function HowToDialog() {
   const state = useOverlayState();
 
   return (
     <>
-      <Button size="sm" variant="ghost" className="text-accent" onPress={state.open}>
+      <Button
+        className="text-accent"
+        size="sm"
+        variant="ghost"
+        onPress={state.open}
+      >
         How to
       </Button>
 
@@ -99,83 +136,106 @@ export function HowToDialog() {
               <Modal.Heading>How to use the fonts</Modal.Heading>
             </Modal.Header>
 
-            <Modal.Body className="flex flex-col gap-5">
-              <p className="text-sm text-muted">
-                Every font is published as an npm package. Install it once, then
-                use the family name in your styles. Pyidaungsu is shown below as
-                the example.
-              </p>
+            <Modal.Body className="flex flex-col gap-6">
+              <Section title="Install">
+                <CodeBlock code={INSTALL_COMMAND} filename="Terminal" />
+              </Section>
 
-              <Tabs defaultSelectedKey="css">
-                <Tabs.ListContainer>
-                  <Tabs.List aria-label="Font setup method">
-                    <Tabs.Tab id="css">
-                      CSS
-                      <Tabs.Indicator />
-                    </Tabs.Tab>
-                    <Tabs.Tab id="js">
-                      TypeScript / JavaScript
-                      <Tabs.Indicator />
-                    </Tabs.Tab>
-                    <Tabs.Tab id="cdn">
-                      CDN
-                      <Tabs.Indicator />
-                    </Tabs.Tab>
-                  </Tabs.List>
-                </Tabs.ListContainer>
+              <Section title="Use">
+                <Tabs defaultSelectedKey="css">
+                  <Tabs.ListContainer>
+                    <Tabs.List aria-label="Font setup method">
+                      <Tabs.Tab id="css">
+                        CSS
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+                      <Tabs.Tab id="js">
+                        TypeScript / JavaScript
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+                      <Tabs.Tab id="cdn">
+                        CDN
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+                    </Tabs.List>
+                  </Tabs.ListContainer>
 
-                <Tabs.Panel className="flex flex-col gap-3 pt-4" id="css">
-                  <p className="text-sm text-muted">
-                    Import the package from your CSS entry file. Bundlers such
-                    as Vite resolve the package for you.
-                  </p>
-                  <CodeBlock code={INSTALL_COMMAND} filename="Terminal" />
-                  <CodeBlock code={CSS_EXAMPLE} filename="styles.css" />
-                </Tabs.Panel>
+                  <Tabs.Panel className="pt-4" id="css">
+                    <CodeBlock code={CSS_EXAMPLE} filename="styles.css" />
+                  </Tabs.Panel>
 
-                <Tabs.Panel className="flex flex-col gap-3 pt-4" id="js">
-                  <p className="text-sm text-muted">
-                    Import the stylesheet once from your app entry file, then
-                    apply the family through an inline style.
-                  </p>
-                  <CodeBlock code={INSTALL_COMMAND} filename="Terminal" />
-                  <CodeBlock code={JS_EXAMPLE} filename="src/main.ts" />
-                </Tabs.Panel>
+                  <Tabs.Panel className="flex flex-col gap-3 pt-4" id="js">
+                    <CodeBlock code={JS_EXAMPLE} filename="src/main.ts" />
+                    <CodeBlock code={STYLE_EXAMPLE} filename="style.css" />
+                  </Tabs.Panel>
 
-                <Tabs.Panel className="flex flex-col gap-3 pt-4" id="cdn">
-                  <p className="text-sm text-muted">
-                    No install or build step. Load the stylesheet from jsDelivr
-                    and set the family in your page.
-                  </p>
-                  <CodeBlock code={CDN_EXAMPLE} filename="index.html" />
-                </Tabs.Panel>
-              </Tabs>
+                  <Tabs.Panel className="pt-4" id="cdn">
+                    <CodeBlock code={CDN_EXAMPLE} filename="index.html" />
+                  </Tabs.Panel>
+                </Tabs>
 
-              <section className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
-                <span className="text-xs font-medium text-muted">
-                  Pyidaungsu preview
-                </span>
-                <p
-                  className="text-lg leading-loose"
-                  style={{ fontFamily: FONT_FAMILY }}
-                >
-                  {EXAMPLE_TEXT}
+                <p className="text-xs text-muted">Use one method, not both.</p>
+              </Section>
+
+              <Section title="Imports">
+                <div className="overflow-x-auto rounded-xl border border-border">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead className="bg-surface-secondary text-muted">
+                      <tr>
+                        <th className="px-3 py-2 font-medium">Import</th>
+                        <th className="px-3 py-2 font-medium">Family</th>
+                        <th className="px-3 py-2 font-medium">Weights</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {IMPORTS.map((entry) => (
+                        <tr
+                          className="border-t border-border/70"
+                          key={entry.name}
+                        >
+                          <td className="px-3 py-2 font-mono">{entry.name}</td>
+                          <td className="px-3 py-2">{entry.family}</td>
+                          <td className="px-3 py-2 text-muted">
+                            {entry.weights}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <p className="text-xs text-muted">
+                  @hypertant/pyidaungsu loads regular (400) and bold (700).
+                  There is no variable or italic font. The browser will fake
+                  other weights and italics.
                 </p>
-              </section>
+              </Section>
 
-              <p className="flex items-start gap-2 text-xs text-muted">
-                <IconHelpCircle
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0"
-                  size={14}
-                />
-                <span>
-                  Pyidaungsu includes regular (400) and bold (700). Use the{" "}
-                  <code className="font-mono">/400.css</code> or{" "}
-                  <code className="font-mono">/700.css</code> import to load a
-                  single weight.
-                </span>
-              </p>
+              <Section title="Numbers">
+                <p className="text-xs text-muted">
+                  @hypertant/pyidaungsu already supports normal numbers.{" "}
+                  <code className="font-mono">numbers.css</code> is a separate
+                  family that turns ASCII digits (
+                  <code className="font-mono">123</code>) into Myanmar numerals
+                  (<code className="font-mono">၁၂၃</code>).
+                </p>
+                <CodeBlock code={NUMBERS_EXAMPLE} filename="styles.css" />
+              </Section>
+
+              <Section title="License">
+                <p className="text-xs text-muted">
+                  Code and CSS: MIT. Font files: SIL Open Font License 1.1. See{" "}
+                  <a
+                    className="text-accent hover:underline"
+                    href="https://github.com/hypertant/fonts/blob/main/apps/pyidaungsu/OFL.txt"
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    OFL.txt
+                  </a>
+                  .
+                </p>
+              </Section>
             </Modal.Body>
           </Modal.Dialog>
         </Modal.Container>

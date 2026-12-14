@@ -11,6 +11,10 @@
 - Do not create feature, ticket, or integration branches.
 - Do not create or use git worktrees.
 
+## Adding a font
+
+- Add the new font to the list in `README.md` whenever a font package is added under `apps/`, linking to its npm package.
+
 ## Code Comments
 
 - Avoid unnecessary code comments.

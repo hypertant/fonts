@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { FontCard } from "#/components/font-card";
 import { SiteHeader } from "#/components/site-header";
 import { COMPANY } from "#/lib/config";
-import { useFavorites } from "#/lib/favorites";
+import { readRequestFavorites, useFavorites } from "#/lib/favorites";
 import { FONTS } from "#/lib/fonts";
 
 export const DEFAULT_PREVIEW =
@@ -62,10 +62,12 @@ export const Route = createFileRoute("/")({
 
     return page === undefined ? {} : { page };
   },
+  loader: () => ({ favorites: readRequestFavorites() }),
   component: Home
 });
 
 function Home() {
+  const { favorites: initialFavorites } = Route.useLoaderData();
   const { page: searchPage } = Route.useSearch();
   const page = parsePage(searchPage) ?? 1;
   const navigate = Route.useNavigate();
@@ -73,7 +75,7 @@ function Home() {
   const [fontSize, setFontSize] = useState(16);
   const [lineHeight, setLineHeight] = useState(1.8);
   const [search, setSearch] = useState("");
-  const { favorites, toggleFavorite } = useFavorites();
+  const { favorites, toggleFavorite } = useFavorites(initialFavorites);
   const listRef = useRef<HTMLElement>(null);
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
   const query = search.trim().toLowerCase();

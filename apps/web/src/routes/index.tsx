@@ -1,6 +1,6 @@
-import { Input, Label, Slider } from "@heroui/react";
+import { Input, Label, Pagination, Slider } from "@heroui/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { FontCard } from "#/components/font-card";
 import { SiteHeader } from "#/components/site-header";
@@ -10,18 +10,114 @@ import { FONTS } from "#/lib/fonts";
 export const DEFAULT_PREVIEW =
   "သီဟိုဠ်မှ ဉာဏ်ကြီးရှင်သည် အာယုဝဍ္ဎနဆေးညွှန်းစာကို ဇလွန်ဈေးဘေး ဗာဒံပင်ထက် အဓိဋ္ဌာန်လျက် ဂဃနဏဖတ်ခဲ့သည်။";
 
-export const Route = createFileRoute("/")({ component: Home });
+const PAGE_SIZE = 15;
+
+interface HomeSearch {
+  page?: number;
+}
+
+function parsePage(value: unknown) {
+  const page = typeof value === "string" ? Number(value) : value;
+
+  return typeof page === "number" && Number.isInteger(page) && page > 0
+    ? page
+    : undefined;
+}
+
+function pageSearch(search: HomeSearch, page: number): HomeSearch {
+  return { ...search, page: page > 1 ? page : undefined };
+}
+
+function getPageItems(page: number, totalPages: number) {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  const items: (number | "start-ellipsis" | "end-ellipsis")[] = [1];
+
+  if (page > 3) {
+    items.push("start-ellipsis");
+  }
+
+  const start = Math.max(2, page - 1);
+  const end = Math.min(totalPages - 1, page + 1);
+
+  for (let index = start; index <= end; index++) {
+    items.push(index);
+  }
+
+  if (page < totalPages - 2) {
+    items.push("end-ellipsis");
+  }
+
+  items.push(totalPages);
+
+  return items;
+}
+
+export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): HomeSearch => {
+    const page = parsePage(search.page);
+
+    return page === undefined ? {} : { page };
+  },
+  component: Home
+});
 
 function Home() {
+  const { page: searchPage } = Route.useSearch();
+  const page = parsePage(searchPage) ?? 1;
+  const navigate = Route.useNavigate();
   const [preview, setPreview] = useState(DEFAULT_PREVIEW);
   const [fontSize, setFontSize] = useState(16);
   const [lineHeight, setLineHeight] = useState(1.8);
   const [search, setSearch] = useState("");
+  const listRef = useRef<HTMLElement>(null);
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
   const query = search.trim().toLowerCase();
   const visibleFonts = query
     ? FONTS.filter((font) => font.name.toLowerCase().includes(query))
     : FONTS;
+  const totalPages = Math.max(1, Math.ceil(visibleFonts.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageFonts = visibleFonts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+  const lastPage = useRef(currentPage);
+
+  useEffect(() => {
+    if (
+      page === currentPage &&
+      (searchPage === undefined || searchPage === page)
+    ) {
+      return;
+    }
+
+    void navigate({
+      search: (prev) => pageSearch(prev, currentPage),
+      replace: true
+    });
+  }, [page, searchPage, currentPage, navigate]);
+
+  useEffect(() => {
+    if (lastPage.current === currentPage) {
+      return;
+    }
+
+    lastPage.current = currentPage;
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [currentPage]);
+
+  function goToPage(next: number) {
+    const target = Math.min(Math.max(next, 1), totalPages);
+
+    if (target === currentPage) {
+      return;
+    }
+
+    void navigate({ search: (prev) => pageSearch(prev, target) });
+  }
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 py-8 sm:px-8 sm:py-10">
@@ -91,13 +187,26 @@ function Home() {
           fullWidth
           placeholder="Search fonts..."
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value);
+
+            if (page !== 1) {
+              void navigate({
+                search: (prev) => pageSearch(prev, 1),
+                replace: true
+              });
+            }
+          }}
         />
       </section>
 
-      <section aria-label="Available fonts" className="flex flex-col gap-4">
+      <section
+        aria-label="Available fonts"
+        className="flex scroll-mt-6 flex-col gap-4"
+        ref={listRef}
+      >
         {visibleFonts.length > 0 ? (
-          visibleFonts.map((font) => (
+          pageFonts.map((font) => (
             <FontCard
               font={font}
               fontSize={fontSize}
@@ -110,6 +219,50 @@ function Home() {
           <p className="text-sm text-muted">
             No fonts match “{search.trim()}”.
           </p>
+        )}
+
+        {visibleFonts.length > 0 && (
+          <Pagination className="justify-center" size="sm">
+            <Pagination.Content className="self-center">
+              <Pagination.Item>
+                <Pagination.Previous
+                  aria-label="Previous page"
+                  isDisabled={currentPage === 1}
+                  onPress={() => goToPage(currentPage - 1)}
+                >
+                  <Pagination.PreviousIcon />
+                </Pagination.Previous>
+              </Pagination.Item>
+
+              {getPageItems(currentPage, totalPages).map((item) =>
+                typeof item === "number" ? (
+                  <Pagination.Item key={item}>
+                    <Pagination.Link
+                      aria-label={`Page ${item}`}
+                      isActive={item === currentPage}
+                      onPress={() => goToPage(item)}
+                    >
+                      {item}
+                    </Pagination.Link>
+                  </Pagination.Item>
+                ) : (
+                  <Pagination.Item key={item}>
+                    <Pagination.Ellipsis />
+                  </Pagination.Item>
+                )
+              )}
+
+              <Pagination.Item>
+                <Pagination.Next
+                  aria-label="Next page"
+                  isDisabled={currentPage === totalPages}
+                  onPress={() => goToPage(currentPage + 1)}
+                >
+                  <Pagination.NextIcon />
+                </Pagination.Next>
+              </Pagination.Item>
+            </Pagination.Content>
+          </Pagination>
         )}
       </section>
 

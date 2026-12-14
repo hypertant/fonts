@@ -16,7 +16,12 @@ function Home() {
   const [preview, setPreview] = useState(DEFAULT_PREVIEW);
   const [fontSize, setFontSize] = useState(16);
   const [lineHeight, setLineHeight] = useState(1.8);
+  const [search, setSearch] = useState("");
   const previewText = preview.trim() ? preview : DEFAULT_PREVIEW;
+  const query = search.trim().toLowerCase();
+  const visibleFonts = query
+    ? FONTS.filter((font) => font.name.toLowerCase().includes(query))
+    : FONTS;
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 py-8 sm:px-8 sm:py-10">
@@ -80,18 +85,32 @@ function Home() {
             </Slider.Track>
           </Slider>
         </div>
+
+        <Input
+          aria-label="Search fonts"
+          fullWidth
+          placeholder="Search fonts..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
       </section>
 
       <section aria-label="Available fonts" className="flex flex-col gap-4">
-        {FONTS.map((font) => (
-          <FontCard
-            font={font}
-            fontSize={fontSize}
-            key={font.package}
-            lineHeight={lineHeight}
-            preview={previewText}
-          />
-        ))}
+        {visibleFonts.length > 0 ? (
+          visibleFonts.map((font) => (
+            <FontCard
+              font={font}
+              fontSize={fontSize}
+              key={font.package}
+              lineHeight={lineHeight}
+              preview={previewText}
+            />
+          ))
+        ) : (
+          <p className="text-sm text-muted">
+            No fonts match “{search.trim()}”.
+          </p>
+        )}
       </section>
 
       <footer className="border-t border-border/70 pt-6 text-xs text-muted">

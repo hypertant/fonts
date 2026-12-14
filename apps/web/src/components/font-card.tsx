@@ -128,7 +128,7 @@ export function FontCard({
             <div className="flex flex-wrap items-center gap-2">
               <ToggleButtonGroup
                 aria-label={`${font.name} weight`}
-                className="gap-1.5"
+                className="gap-1"
                 disallowEmptySelection
                 isDetached
                 selectedKeys={new Set([String(weight)])}
@@ -163,15 +163,16 @@ export function FontCard({
                 <span className="italic">Italic</span>
               </ToggleButton>
 
-              <ToggleButton
+              <button
                 aria-label={
                   isFavorite
                     ? `Remove ${font.name} from favorites`
                     : `Add ${font.name} to favorites`
                 }
-                className="h-6 rounded-2xl px-2.5"
-                isSelected={isFavorite}
-                onChange={onToggleFavorite}
+                aria-pressed={isFavorite}
+                className="h-6 cursor-pointer hover:opacity-70"
+                type="button"
+                onClick={onToggleFavorite}
               >
                 {isFavorite ? (
                   <IconStarFilled
@@ -182,7 +183,7 @@ export function FontCard({
                 ) : (
                   <IconStar aria-hidden="true" size={16} />
                 )}
-              </ToggleButton>
+              </button>
             </div>
           </div>
         </Card.Header>

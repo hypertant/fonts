@@ -1,14 +1,4 @@
 import aka01Metadata from "@hypertant/aka01/metadata.json";
-import aka02Metadata from "@hypertant/aka02/metadata.json";
-import aka03Metadata from "@hypertant/aka03/metadata.json";
-import aka05Metadata from "@hypertant/aka05/metadata.json";
-import aka06Metadata from "@hypertant/aka06/metadata.json";
-import aka08Metadata from "@hypertant/aka08/metadata.json";
-import aka09Metadata from "@hypertant/aka09/metadata.json";
-import aka10Metadata from "@hypertant/aka10/metadata.json";
-import aka011Metadata from "@hypertant/aka011/metadata.json";
-import cherryunicodeMetadata from "@hypertant/cherryunicode/metadata.json";
-import kamjingMetadata from "@hypertant/kamjing/metadata.json";
 import masterpiecectlMetadata from "@hypertant/masterpiecectl/metadata.json";
 import masterpiecedaungMetadata from "@hypertant/masterpiecedaung/metadata.json";
 import masterpiecedaungroundMetadata from "@hypertant/masterpiecedaunground/metadata.json";
@@ -46,11 +36,8 @@ import myanmartaguMetadata from "@hypertant/myanmartagu/metadata.json";
 import myanmarthuriyaMetadata from "@hypertant/myanmarthuriya/metadata.json";
 import myanmarwasoMetadata from "@hypertant/myanmarwaso/metadata.json";
 import myanmaryinmarMetadata from "@hypertant/myanmaryinmar/metadata.json";
-import mymyanmaruniversalMetadata from "@hypertant/mymyanmaruniversal/metadata.json";
-import namkhoneunicodeMetadata from "@hypertant/namkhoneunicode/metadata.json";
 import nkssmart2Metadata from "@hypertant/nkssmart2/metadata.json";
 import nkssmart3Metadata from "@hypertant/nkssmart3/metadata.json";
-import nkssmart4Metadata from "@hypertant/nkssmart4/metadata.json";
 import notosanmyanmarMetadata from "@hypertant/notosanmyanmar/metadata.json";
 import notosansmyanmarMetadata from "@hypertant/notosansmyanmar/metadata.json";
 import notosansmyanmaruiMetadata from "@hypertant/notosansmyanmarui/metadata.json";
@@ -58,7 +45,6 @@ import notoserifmyanmarMetadata from "@hypertant/notoserifmyanmar/metadata.json"
 import notozawdecodeMetadata from "@hypertant/notozawdecode/metadata.json";
 import onetypechiangmaiMetadata from "@hypertant/onetypechiangmai/metadata.json";
 import onetypemmdotMetadata from "@hypertant/onetypemmdot/metadata.json";
-import opendyslexicMetadata from "@hypertant/opendyslexic/metadata.json";
 import oursunicodeMetadata from "@hypertant/oursunicode/metadata.json";
 import padaukMetadata from "@hypertant/padauk/metadata.json";
 import padaukbookMetadata from "@hypertant/padaukbook/metadata.json";
@@ -72,9 +58,6 @@ import sm06laikyparstraightMetadata from "@hypertant/sm06laikyparstraight/metada
 import sm07virusMetadata from "@hypertant/sm07virus/metadata.json";
 import sm08antivirusMetadata from "@hypertant/sm08antivirus/metadata.json";
 import sm09beezeeMetadata from "@hypertant/sm09beezee/metadata.json";
-import thitsarshwesiMetadata from "@hypertant/thitsarshwesi/metadata.json";
-import yangonMetadata from "@hypertant/yangon/metadata.json";
-import yoeyaroneMetadata from "@hypertant/yoeyarone/metadata.json";
 import yunghkioMetadata from "@hypertant/yunghkio/metadata.json";
 
 export interface FontLicense {
@@ -193,46 +176,6 @@ function fontFrom(
 export const FONTS: Font[] = [
   fontFrom(aka01Metadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka011Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka02Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka03Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka05Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka06Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka08Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka09Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(aka10Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(cherryunicodeMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(kamjingMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(masterpiecectlMetadata, {
@@ -383,24 +326,12 @@ export const FONTS: Font[] = [
     licenseFile: "Apache-2.0.txt",
     packageVersion: "0.1.0"
   }),
-  fontFrom(mymyanmaruniversalMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(namkhoneunicodeMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
   fontFrom(nkssmart2Metadata, {
     licenseFile: "OFL.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(nkssmart3Metadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(nkssmart4Metadata, {
-    licenseFile: "FONT-LICENSE.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(notosanmyanmarMetadata, {
@@ -429,10 +360,6 @@ export const FONTS: Font[] = [
   }),
   fontFrom(onetypemmdotMetadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(opendyslexicMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(oursunicodeMetadata, {
@@ -489,18 +416,6 @@ export const FONTS: Font[] = [
   }),
   fontFrom(sm09beezeeMetadata, {
     licenseFile: "OFL.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(thitsarshwesiMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(yangonMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
-    packageVersion: "0.1.0"
-  }),
-  fontFrom(yoeyaroneMetadata, {
-    licenseFile: "FONT-LICENSE.txt",
     packageVersion: "0.1.0"
   }),
   fontFrom(yunghkioMetadata, {

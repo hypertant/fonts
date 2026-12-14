@@ -74,6 +74,10 @@ export function AboutDialog() {
                 လက်ရှိမှာ ကျွန်တော်တို့ ရှာတွေ့သမျှ font တော်တော်များများ ထည့်ထားပါတယ်။ font အသစ်
                 ထည့်ချင်တယ်ဆိုရင်တော့ GitHub မှာ Issue ဖွင့်တာဖြစ်ဖြစ်၊ ကျွန်တော့်တို့ကို email က
                 ဆက်သွယ်တာဖြစ်ဖြစ်၊ အဆင်ပြေတဲ့ social ကနေ ဆက်သွယ်လို့ ရပါတယ်ခင်ဗျာ။
+                <br />
+                <br />
+                မှတ်ချက်။ ။ကျွန်တော်တို့ရဲ့ Website မှာ Paid fonts တွေ၊ Distribution လုပ်လို့မရတဲ့
+                Font တွေ လုံးဝ မတင်ထားပါဘူးခင်ဗျာ။ ပယ်ဖျက်ချင်တဲ့ font ပါရင်လဲ ဖြုတ်ချပေးပါမည်။
               </div>
               <section className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1">

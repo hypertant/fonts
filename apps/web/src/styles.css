@@ -5,16 +5,6 @@
 @import "@fontsource/nunito/latin-600.css";
 @import "@fontsource/nunito/latin-700.css";
 @import "@hypertant/aka01";
-@import "@hypertant/aka011";
-@import "@hypertant/aka02";
-@import "@hypertant/aka03";
-@import "@hypertant/aka05";
-@import "@hypertant/aka06";
-@import "@hypertant/aka08";
-@import "@hypertant/aka09";
-@import "@hypertant/aka10";
-@import "@hypertant/cherryunicode";
-@import "@hypertant/kamjing";
 @import "@hypertant/masterpiecectl";
 @import "@hypertant/masterpiecedaung";
 @import "@hypertant/masterpiecedaunground";
@@ -52,11 +42,8 @@
 @import "@hypertant/myanmarthuriya";
 @import "@hypertant/myanmarwaso";
 @import "@hypertant/myanmaryinmar";
-@import "@hypertant/mymyanmaruniversal";
-@import "@hypertant/namkhoneunicode";
 @import "@hypertant/nkssmart2";
 @import "@hypertant/nkssmart3";
-@import "@hypertant/nkssmart4";
 @import "@hypertant/notosanmyanmar";
 @import "@hypertant/notosansmyanmar";
 @import "@hypertant/notosansmyanmarui";
@@ -64,7 +51,6 @@
 @import "@hypertant/notozawdecode";
 @import "@hypertant/onetypechiangmai";
 @import "@hypertant/onetypemmdot";
-@import "@hypertant/opendyslexic";
 @import "@hypertant/oursunicode";
 @import "@hypertant/padauk";
 @import "@hypertant/padaukbook";
@@ -78,9 +64,6 @@
 @import "@hypertant/sm07virus";
 @import "@hypertant/sm08antivirus";
 @import "@hypertant/sm09beezee";
-@import "@hypertant/thitsarshwesi";
-@import "@hypertant/yangon";
-@import "@hypertant/yoeyarone";
 @import "@hypertant/yunghkio";
 
 @custom-variant dark (&:where(.dark, .dark *));

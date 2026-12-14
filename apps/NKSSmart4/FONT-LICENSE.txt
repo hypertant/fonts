@@ -1,7 +1,0 @@
-Copyright (c) 2014 by PJaiLon www.namkhone.com. All rights reserved.
-
-License reference: http://dejavu-fonts.org/wiki/index.php?title=License
-
-No license terms were found in the font metadata. The font is redistributed in its original form.
-
-Source: https://font.saturngod.net/unknown/NKSSmart4.ttf

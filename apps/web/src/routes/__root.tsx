@@ -3,6 +3,7 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { seo } from "#/lib/seo";
+import { themeInitScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -36,10 +37,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script>
+          {
+            themeInitScript
+          }
+        </script>
         <HeadContent />
       </head>
       <body
-        className="min-h-screen font-sans text-foreground antialiased"
+        className="min-h-screen bg-background font-sans text-foreground antialiased"
         suppressHydrationWarning
       >
         {children}

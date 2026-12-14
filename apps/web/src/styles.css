@@ -9,6 +9,8 @@
 @import "@hypertant/padauk";
 @import "@hypertant/pyidaungsu";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root,
 .light,
 .default,

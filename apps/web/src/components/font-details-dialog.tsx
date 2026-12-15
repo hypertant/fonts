@@ -147,12 +147,108 @@ function importsFor(font: Font) {
   ];
 }
 
-interface CodeBlockProps {
-  code: string;
-  filename: string;
+function aiPrompt(font: Font, packageManager: PackageManager) {
+  const style = fontStyleLabel(font.category).toLowerCase();
+  const italicNote = font.styles.includes("italic")
+    ? `${font.name} includes an italic face; use it with font-style: italic.`
+    : `${font.name} has no italic face; the browser synthesizes italics with font-style: italic.`;
+
+  return `# Set up the ${font.name} font
+
+Please add the ${font.name} font to this project. It is a ${style} Myanmar font published as ${font.package} v${font.version} (font version ${font.fontVersion}).
+
+## Font details
+
+- Family name: ${font.name}
+- Package: ${font.package}@${font.version}
+- Weights: ${font.weight.join(", ")}
+- Styles: ${font.styles.map(titleCase).join(", ")}
+- Type: ${font.variable ? "Variable" : "Static"}
+- Source: ${font.source}
+- npm: ${font.url}
+
+## Install
+
+\`\`\`sh
+${installCommand(packageManager)} ${font.package}
+\`\`\`
+
+## Usage
+
+Import the whole package (all weights) in your global stylesheet:
+
+\`\`\`css
+@import "${font.package}";
+\`\`\`
+
+Or import it from TypeScript/JavaScript:
+
+\`\`\`ts
+import "${font.package}";
+\`\`\`
+
+Then apply it in CSS:
+
+\`\`\`css
+${styleExample(font)}
+\`\`\`
+
+To load only a specific weight, import a weight stylesheet instead:
+
+\`\`\`css
+${font.weight.map((weight) => `@import "${font.package}/${weight}.css";`).join("\n")}
+\`\`\`
+
+Available imports:
+
+${importsFor(font)
+  .map(
+    (entry) =>
+      `- \`${entry.name}\` → family \`${entry.family}\` (weights ${entry.weights})`
+  )
+  .join("\n")}
+
+No build step? Use the CDN stylesheet instead:
+
+\`\`\`html
+${cdnExample(font)}
+\`\`\`
+
+## Italic
+
+${italicNote}
+
+\`\`\`css
+${italicExample(font)}
+\`\`\`
+${
+  font.numbers
+    ? `
+## Myanmar numerals
+
+${font.package} supports normal numbers by default. Import \`${font.package}/${font.numbers.stylesheet}\` and put "${font.numbers.family}" first in the font stack to render ASCII digits (123) as Myanmar numerals (၁၂၃):
+
+\`\`\`css
+@import "${font.package}/${font.numbers.stylesheet}";
+
+${numbersExample(font)}
+\`\`\`
+
+The numbers family only has a 400 weight, so bold text will be synthesized.
+`
+    : ""
+}
+## Notes
+
+- Use the exact family name "${font.name}" in font-family.
+- Keep fallbacks after it, e.g. ${familyStack(font)}.
+- Only the listed weights are available; other weights are browser-faked.
+- License: code and CSS are MIT; font files are ${font.license.name} (${font.license.url}).
+
+Please update the project's styles and components to use ${font.name} and verify the setup.`;
 }
 
-function CodeBlock({ code, filename }: CodeBlockProps) {
+function useCopy() {
   const [copied, setCopied] = useState(false);
   const timeout = useRef<number | undefined>(undefined);
 
@@ -160,9 +256,9 @@ function CodeBlock({ code, filename }: CodeBlockProps) {
     return () => window.clearTimeout(timeout.current);
   }, []);
 
-  function copyCode() {
+  function copy(text: string) {
     navigator.clipboard
-      ?.writeText(code)
+      ?.writeText(text)
       .then(() => {
         setCopied(true);
         window.clearTimeout(timeout.current);
@@ -170,6 +266,17 @@ function CodeBlock({ code, filename }: CodeBlockProps) {
       })
       .catch(() => undefined);
   }
+
+  return { copied, copy };
+}
+
+interface CodeBlockProps {
+  code: string;
+  filename: string;
+}
+
+function CodeBlock({ code, filename }: CodeBlockProps) {
+  const { copied, copy } = useCopy();
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-surface-secondary">
@@ -180,7 +287,7 @@ function CodeBlock({ code, filename }: CodeBlockProps) {
           isIconOnly
           size="sm"
           variant="ghost"
-          onPress={copyCode}
+          onPress={() => copy(code)}
         >
           {copied ? (
             <IconCheck aria-hidden="true" className="text-success" size={16} />
@@ -202,6 +309,21 @@ function Section({ children, title }: { children: ReactNode; title: string }) {
       <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </section>
+  );
+}
+
+function CopyPromptButton({ prompt }: { prompt: string }) {
+  const { copied, copy } = useCopy();
+
+  return (
+    <Button size="sm" variant="outline" onPress={() => copy(prompt)}>
+      {copied ? (
+        <IconCheck aria-hidden="true" className="text-success" size={16} />
+      ) : (
+        <IconCopy aria-hidden="true" size={16} />
+      )}
+      {copied ? "Copied" : "Copy prompt"}
+    </Button>
   );
 }
 
@@ -231,15 +353,18 @@ export function FontDetailsDialog({
               <p className="text-sm text-muted">
                 {font.package} · v{font.version}
               </p>
-              <Link
-                className="text-sm font-medium text-accent hover:underline"
-                href={font.url}
-                rel="noreferrer"
-                target="_blank"
-              >
-                View on npm
-                <Link.Icon />
-              </Link>
+              <div className="flex items-center gap-3">
+                <CopyPromptButton prompt={aiPrompt(font, packageManager)} />
+                <Link
+                  className="text-sm font-medium text-accent hover:underline"
+                  href={font.url}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  View on npm
+                  <Link.Icon />
+                </Link>
+              </div>
             </div>
           </Modal.Header>
 

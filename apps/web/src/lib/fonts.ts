@@ -96,6 +96,15 @@ export interface FontNumbers {
   stylesheet: string;
 }
 
+export interface FontFace {
+  file: string;
+  weight: number;
+  style: string;
+  variant: string | null;
+  family: string;
+  inIndex: boolean;
+}
+
 export interface Font {
   id: string;
   directory: string;
@@ -110,6 +119,7 @@ export interface Font {
   variable: boolean;
   url: string;
   weight: number[];
+  faces: FontFace[];
   license: FontLicense;
   numbers?: FontNumbers;
 }
@@ -130,6 +140,14 @@ interface FontMetadata {
     url: string;
     attribution: string;
   };
+  fonts: Array<{
+    source: string;
+    weight: number;
+    style?: string;
+    variant?: string;
+    family?: string;
+    inIndex?: boolean;
+  }>;
 }
 
 function licenseName(type: string) {
@@ -192,6 +210,16 @@ function fontFrom(
     variable: metadata.variable,
     url: `https://www.npmjs.com/package/@hypertant/${metadata.id}`,
     weight: metadata.weights,
+    faces: metadata.fonts.map((font) => ({
+      file: `${[metadata.id, font.variant, font.weight, font.style ?? "normal"]
+        .filter(Boolean)
+        .join("-")}.woff2`,
+      weight: font.weight,
+      style: font.style ?? "normal",
+      variant: font.variant ?? null,
+      family: font.family ?? metadata.family,
+      inIndex: font.inIndex !== false
+    })),
     license: licenseFrom(metadata, options.licenseFile),
     numbers: options.numbers
   };

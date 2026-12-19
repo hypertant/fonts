@@ -2,14 +2,16 @@ import {
   Button,
   Link,
   Modal,
+  Spinner,
   Tabs,
   ToggleButton,
   ToggleButtonGroup
 } from "@heroui/react";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import { IconCheck, IconCopy, IconDownload } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 
+import { downloadFont } from "#/lib/font-download";
 import type { Font } from "#/lib/fonts";
 import { fontStyleLabel } from "#/lib/fonts";
 
@@ -327,6 +329,50 @@ function CopyPromptButton({ prompt }: { prompt: string }) {
   );
 }
 
+function DownloadFontsButton({ font }: { font: Font }) {
+  const [status, setStatus] = useState<"idle" | "downloading" | "error">(
+    "idle"
+  );
+
+  async function handleDownload() {
+    setStatus("downloading");
+
+    try {
+      await downloadFont(font);
+      setStatus("idle");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  const isLoading = status === "downloading";
+  const label = isLoading
+    ? "Downloading…"
+    : status === "error"
+      ? "Download failed"
+      : font.faces.length > 1
+        ? "Download fonts"
+        : "Download font";
+
+  return (
+    <Button
+      isDisabled={isLoading}
+      size="sm"
+      variant="primary"
+      onPress={() => {
+        void handleDownload();
+      }}
+    >
+      {isLoading ? (
+        <Spinner aria-hidden="true" size="sm" />
+      ) : (
+        <IconDownload aria-hidden="true" size={16} />
+      )}
+      {label}
+    </Button>
+  );
+}
+
 interface FontDetailsDialogProps {
   font: Font;
   isOpen: boolean;
@@ -353,7 +399,8 @@ export function FontDetailsDialog({
               <p className="text-sm text-muted">
                 {font.package} · v{font.version}
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <DownloadFontsButton font={font} />
                 <CopyPromptButton prompt={aiPrompt(font, packageManager)} />
                 <Link
                   className="text-sm font-medium text-accent hover:underline"

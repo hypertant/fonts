@@ -9,7 +9,7 @@ import {
 } from "@heroui/react";
 import { IconCheck, IconCopy, IconDownload } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { downloadFont } from "#/lib/font-download";
 import type { Font } from "#/lib/fonts";
@@ -42,25 +42,48 @@ function readStoredPackageManager(): PackageManager {
   }
 }
 
-function usePackageManager() {
-  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
+let packageManagerSnapshot: PackageManager | null = null;
+const packageManagerListeners = new Set<() => void>();
 
-  useEffect(() => {
-    setPackageManager(readStoredPackageManager());
-  }, []);
-
-  function selectPackageManager(id: string) {
-    const next =
-      PACKAGE_MANAGERS.find((manager) => manager.id === id)?.id ?? "npm";
-
-    setPackageManager(next);
-
-    try {
-      window.localStorage.setItem(PACKAGE_MANAGER_STORAGE_KEY, next);
-    } catch {
-      // Storage can be unavailable, the selection still applies for this session.
-    }
+function getPackageManagerSnapshot() {
+  if (packageManagerSnapshot === null) {
+    packageManagerSnapshot = readStoredPackageManager();
   }
+
+  return packageManagerSnapshot;
+}
+
+function subscribeToPackageManager(listener: () => void) {
+  packageManagerListeners.add(listener);
+
+  return () => {
+    packageManagerListeners.delete(listener);
+  };
+}
+
+function selectPackageManager(id: string) {
+  const next =
+    PACKAGE_MANAGERS.find((manager) => manager.id === id)?.id ?? "npm";
+
+  packageManagerSnapshot = next;
+
+  try {
+    window.localStorage.setItem(PACKAGE_MANAGER_STORAGE_KEY, next);
+  } catch {
+    // Storage can be unavailable, the selection still applies for this session.
+  }
+
+  for (const listener of packageManagerListeners) {
+    listener();
+  }
+}
+
+function usePackageManager() {
+  const packageManager = useSyncExternalStore<PackageManager>(
+    subscribeToPackageManager,
+    getPackageManagerSnapshot,
+    () => "npm"
+  );
 
   return { packageManager, selectPackageManager };
 }
